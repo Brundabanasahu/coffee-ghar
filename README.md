@@ -149,7 +149,7 @@ Postgres locks the row, so the second buyer waits, re-checks `stock >= qty`, mat
 - Stock is decremented when the order is **created** (not at payment); cancelling a pending or confirmed order returns it.
 - A customer may cancel only a `PENDING` order; admins drive the rest of the lifecycle: `PENDING → CONFIRMED → SHIPPED → DELIVERED`, cancellation allowed from `PENDING` and `CONFIRMED`.
 - The mock payment marks an order paid and moves `PENDING → CONFIRMED`. Real providers would call `POST /api/webhooks/payment` (HMAC signed); that endpoint is implemented and tested.
-- Product images are generated SVG illustrations served from `/art/<kind>` so the demo has no external dependencies or licensing questions.
+- Product images are real photographs from Unsplash (free under the Unsplash License), hot-linked from `prisma/photos.ts`; `/art/<kind>` generated illustrations remain as an offline fallback.
 
 ## Known limitations and next steps
 

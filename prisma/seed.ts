@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import argon2 from "argon2";
+import { PHOTOS } from "./photos";
 
 const db = new PrismaClient();
 
@@ -84,7 +85,7 @@ async function main() {
       name,
       description,
       categoryId: cats.get(cat)!,
-      imageUrl: `/art/${kind}?hue=${hue}`,
+      imageUrl: PHOTOS[slug] ?? `/art/${kind}?hue=${hue}`,
       priceCents,
       compareAtCents: extra?.compare ?? null,
       stock,

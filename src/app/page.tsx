@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { LinkButton } from "@/components/ui";
 import { db } from "@/lib/db";
+import { HERO_PHOTO } from "../../prisma/photos";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +36,7 @@ export default async function Home() {
         </div>
         <div className="mx-auto w-full max-w-sm">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/art/beans?hue=18" alt="A bag of Ethiopia Guji coffee beans" className="aspect-square w-full rounded-3xl object-cover shadow-2xl" />
+          <img src={HERO_PHOTO} alt="Coffee being poured into a mug" className="aspect-square w-full rounded-3xl object-cover shadow-2xl" />
         </div>
       </section>
 

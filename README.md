@@ -25,6 +25,34 @@ These are fictional demo accounts created by the seed script. Coupons to try: `W
 
 Two products exist to exercise stock edge cases: **Reserve Geisha Lot** (exactly 1 left) and **Retired Glaze Mug** (sold out).
 
+## Assignment checklist
+
+Mapped to the take-home brief (section numbers refer to the PDF).
+
+**2A. Storefront:** home with categories, featured products and promo ✅ · listing with search, category filter, sort, pagination ✅ · product details with stock status (no variants, see assumptions) ✅ · cart with add, remove, quantities, subtotal, discount, shipping, total ✅ · checkout with customer details, address, summary and a clearly labelled mock payment ✅ · order confirmation, history and details ✅
+
+**2B. Admin:** overview metrics (revenue, orders, customers, products, revenue trend) ✅ · product create, view, edit, deactivate ✅ · inventory view and update ✅ · order list and status updates ✅ · customer list and detail ✅ · admin-only access (API and page guard) ✅
+
+**2C. Backend:** APIs for products, customers, cart, checkout, orders ✅ · Zod validation with one error envelope ✅ · search, filter, sort, pagination ✅ · stock and prices re-validated on the server ✅ · atomic order creation and inventory update ✅ · coupons with validation rules ✅ · order lifecycle with transition rules ✅ · JWT auth with customer and admin roles ✅
+
+**Required scenario (last unit, two buyers):** implemented and tested, see [how it is prevented](#how-the-last-unit-race-is-prevented-short-version) and the `last unit` tests.
+
+**5. Submission:** live URL ✅ · GitHub repository ✅ · this README ✅ · `.env.example` (no secrets committed) ✅ · `Dockerfile` and `docker-compose.yml` ✅ · migrations and seed data ✅ · OpenAPI spec and Swagger UI ✅ · [system design note](docs/SYSTEM_DESIGN.md) ✅ · demo credentials above ✅ · known limitations below ✅
+
+**6. Evaluation rubric, and where to look**
+
+| Criterion (weight) | Where it is addressed |
+|---|---|
+| Code quality and architecture (20%) | Thin route handlers, domain logic in `src/server/`, Zod schemas, typed Prisma; see [Project structure](#project-structure) |
+| Backend and database engineering (20%) | `prisma/schema.prisma`, CHECK and unique constraints in the migration, indexes, 25 endpoints in `public/openapi.json` |
+| UI/UX and frontend quality (20%) | Responsive, light and dark themes, skeletons, empty and error states, toasts, sticky mobile add-to-cart, checkout stepper |
+| Business logic and edge cases (15%) | `src/server/pricing.ts` and `orders.ts`: coupons, lifecycle, last unit, idempotency, rollback |
+| Deployment and DevOps (10%) | Vercel + Neon, `Dockerfile`, `docker-compose.yml`, `.env.example`, migrations run on deploy |
+| System design and documentation (10%) | [`docs/SYSTEM_DESIGN.md`](docs/SYSTEM_DESIGN.md), this README, report, presentation |
+| Testing (5%) | 13 Vitest tests on real Postgres, including race conditions |
+
+**7. Follow-up discussion prep:** architecture and schema (design note §1 to §3) · checkout and inventory demo (admin inventory page plus the Reserve Geisha Lot with exactly 1 left) · last-item race (§5) · idempotency and duplicate payment callbacks (`Idempotency-Key`, `PaymentEvent.eventId`) · bottlenecks and scale (§6) · small change walkthrough: `src/lib/format.ts` and `src/server/pricing.ts` are the smallest places to start.
+
 ## What's inside
 
 **Storefront** – home with categories, featured products and promo · product listing with search, category filter, in-stock filter, sorting and pagination (state lives in the URL) · product detail with stock status · cart with quantity editing, coupon, free-shipping nudge, server-priced totals · checkout (contact, address, mock payment) · order confirmation, history and detail with progress timeline, pay and cancel.
@@ -33,7 +61,7 @@ Two products exist to exercise stock edge cases: **Reserve Geisha Lot** (exactly
 
 **Backend** – REST API with Zod validation, one error envelope, argon2 + JWT cookie sessions, role-based authorization, coupon rules, an order state machine, idempotent checkout and payment callbacks, and an atomic stock reservation. See the [design note](docs/SYSTEM_DESIGN.md) for the reasoning.
 
-**Quality** – responsive down to 390 px, light and dark themes, loading skeletons, empty states, error states with retry, keyboard-accessible controls, 16 px base text, skip link, `prefers-reduced-motion` respected.
+**Quality** – responsive down to 390 px, light and dark themes, loading skeletons, empty states, error states with retry, toasts, sticky mobile add-to-cart, PIN-based delivery estimate, one-click demo login, keyboard-accessible controls, 16 px base text, skip link, `prefers-reduced-motion` respected.
 
 ## Tech stack and why
 

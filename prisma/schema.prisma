@@ -1,0 +1,153 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  UNPAID
+  PAID
+}
+
+enum DiscountType {
+  PERCENT
+  FIXED
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(CUSTOMER)
+  createdAt    DateTime @default(now())
+  orders       Order[]
+  redemptions  CouponRedemption[]
+}
+
+model Category {
+  id       String    @id @default(cuid())
+  slug     String    @unique
+  name     String
+  blurb    String    @default("")
+  imageUrl String    @default("")
+  products Product[]
+}
+
+model Product {
+  id             String      @id @default(cuid())
+  slug           String      @unique
+  name           String
+  description    String
+  categoryId     String
+  category       Category    @relation(fields: [categoryId], references: [id])
+  imageUrl       String
+  priceCents     Int
+  compareAtCents Int?
+  stock          Int         @default(0) // CHECK (stock >= 0) added in migration
+  featured       Boolean     @default(false)
+  active         Boolean     @default(true)
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+  orderItems     OrderItem[]
+
+  @@index([categoryId, active])
+  @@index([featured, active])
+  @@index([priceCents])
+  @@index([createdAt])
+}
+
+model Coupon {
+  id               String       @id @default(cuid())
+  code             String       @unique
+  description      String       @default("")
+  type             DiscountType
+  value            Int // percent (1-100) or cents
+  minSubtotalCents Int          @default(0)
+  maxUses          Int? // global cap
+  usedCount        Int          @default(0)
+  perUserLimit     Int          @default(1)
+  expiresAt        DateTime?
+  active           Boolean      @default(true)
+  redemptions      CouponRedemption[]
+}
+
+model CouponRedemption {
+  id        String   @id @default(cuid())
+  couponId  String
+  coupon    Coupon   @relation(fields: [couponId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  orderId   String   @unique
+  createdAt DateTime @default(now())
+
+  @@index([couponId, userId])
+}
+
+model Order {
+  id             String        @id @default(cuid())
+  number         String        @unique
+  userId         String
+  user           User          @relation(fields: [userId], references: [id])
+  status         OrderStatus   @default(PENDING)
+  paymentStatus  PaymentStatus @default(UNPAID)
+  subtotalCents  Int
+  discountCents  Int           @default(0)
+  shippingCents  Int
+  totalCents     Int
+  couponCode     String?
+  customerName   String
+  customerEmail  String
+  shippingAddress Json
+  idempotencyKey String
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  items          OrderItem[]
+  paymentEvents  PaymentEvent[]
+
+  @@unique([userId, idempotencyKey])
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+
+model OrderItem {
+  id             String  @id @default(cuid())
+  orderId        String
+  order          Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId      String
+  product        Product @relation(fields: [productId], references: [id])
+  name           String // snapshot
+  unitPriceCents Int // snapshot
+  quantity       Int
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model PaymentEvent {
+  id        String   @id @default(cuid())
+  eventId   String   @unique // provider event id -> idempotent webhook
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id])
+  type      String
+  createdAt DateTime @default(now())
+
+  @@index([orderId])
+}

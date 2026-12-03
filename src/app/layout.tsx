@@ -22,8 +22,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Providers>
-          <div className="bg-[#3a2217] px-4 py-2 text-center text-sm text-[#fbf3ea]">
-            <span aria-hidden>🌿</span> A little warmth, delivered to your doorstep · Free shipping over ₹999
+          <div className="bg-ink px-4 py-2 text-center text-sm text-bg">
+            Free shipping across India on orders over ₹999 · Prices include GST · Demo store: payments are a mock
           </div>
           <SiteHeader />
           <main id="main" className="mx-auto min-h-[60dvh] max-w-7xl px-4 sm:px-6">

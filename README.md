@@ -10,6 +10,9 @@
 | **Admin dashboard** | https://coffee-ghar.vercel.app/admin (use the admin demo login below) |
 | **API docs** | https://coffee-ghar.vercel.app/api-docs (Swagger UI) · raw spec: [`public/openapi.json`](public/openapi.json) |
 | **System design note** | [`docs/SYSTEM_DESIGN.md`](docs/SYSTEM_DESIGN.md) |
+| **Project story and docs site** | https://coffee-ghar-story.vercel.app (source in [`betadoc/`](betadoc/)) |
+| **Report** | [`docs/Coffee-Ghar-Report.docx`](docs/Coffee-Ghar-Report.docx) |
+| **Presentation** | [`docs/Coffee-Ghar-Presentation.pptx`](docs/Coffee-Ghar-Presentation.pptx) |
 
 ## Demo credentials
 

@@ -21,6 +21,7 @@ export function SiteFooter() {
           <ul className="mt-3 space-y-2 text-ink2">
             <li>Payments are a <strong className="text-ink">mock</strong>. No card is ever taken.</li>
             <li><Link href="/api-docs" className="hover:text-ink">API documentation</Link></li>
+            <li><a href="https://coffee-ghar-story.vercel.app" className="hover:text-ink" target="_blank" rel="noreferrer">Project story and docs</a></li>
             <li>Photos from <a href="https://unsplash.com" className="underline hover:text-ink" target="_blank" rel="noreferrer">Unsplash</a> contributors</li>
           </ul>
         </div>

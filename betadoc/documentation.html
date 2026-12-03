@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee Ghar documentation</title><meta name="description" content="Coffee Ghar: a full-stack e-commerce platform for Indian specialty coffee, with a last-unit-safe checkout.">
+<style>
+:root{--bg:#fbfaf7;--bg2:#f1ede6;--ink:#1f130d;--mute:#5c5348;--acc:#d97706;--accink:#8a4a02;--dark:#2b1810;--on-dark:#fbfaf7;--ok:#2f6f4e;--warn:#b45309;--road:#6b4a2f;--r:14px}
+[data-theme=dark]{--bg:#16100c;--bg2:#241a14;--ink:#f3ede4;--mute:#b9ad9f;--acc:#f59e0b;--accink:#fbbf24;--dark:#0e0a07;--on-dark:#f3ede4;--ok:#6fcf8a;--warn:#f5c35b;--road:#c9a27a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,"Segoe UI",Calibri,sans-serif}
+h1,h2,h3{font-family:Georgia,Cambria,serif;line-height:1.15;margin:0}
+a{color:var(--accink)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:20px;padding:14px 24px;max-width:1040px;margin:0 auto;flex-wrap:wrap}
+header.nav b{font:700 20px Georgia,serif;margin-right:auto}
+header.nav a{text-decoration:none;color:var(--mute);font-size:15px}
+header.nav a:hover{color:var(--ink)}
+button.t{font:inherit;font-size:14px;background:var(--bg2);color:var(--ink);border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.hero{background:var(--dark);color:var(--on-dark);padding:72px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,60px)}
+.hero p{color:#e4d9cb;font-size:19px;margin:18px 0 28px}
+.btn{display:inline-block;background:var(--acc);color:#1f130d;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px;margin:0 10px 10px 0}
+.btn.alt{background:transparent;color:var(--on-dark);box-shadow:inset 0 0 0 1.5px #8a7a6a}
+.hero img{width:100%;border-radius:var(--r);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+section{padding:64px 0}
+section.alt{background:var(--bg2)}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:14px}
+.lead{color:var(--mute);max-width:720px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--bg2);border-radius:var(--r);padding:22px}
+section.alt .card{background:var(--bg)}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.stat b{display:block;font:700 44px Georgia,serif;color:var(--accink)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 14px;vertical-align:top}
+th{background:var(--dark);color:var(--on-dark);font-weight:600}
+th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}
+tr:nth-child(even) td{background:var(--bg2)}
+section.alt tr:nth-child(even) td{background:var(--bg)}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:2px 12px;white-space:nowrap}
+.built{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.partial{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
+.road{background:color-mix(in srgb,var(--road) 22%,transparent);color:var(--road)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.shots figure{margin:0}.shots img{width:100%;border-radius:var(--r)}
+.shots figcaption{color:var(--mute);font-size:15px;margin-top:8px}
+pre{background:var(--dark);color:var(--on-dark);padding:18px;border-radius:var(--r);overflow:auto;font:15px/1.5 Consolas,"Courier New",monospace}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--bg2);padding:1px 6px;border-radius:6px}
+pre code{background:none;padding:0}
+svg text{font-family:Inter,system-ui,sans-serif}
+.cta{background:var(--dark);color:var(--on-dark);text-align:center;padding:72px 0}
+.cta p{color:#e4d9cb}
+footer{padding:28px 0;color:var(--mute);font-size:15px}
+.doc{display:grid;grid-template-columns:230px 1fr;gap:40px;padding-top:30px}
+.doc nav{position:sticky;top:70px;align-self:start}
+.doc nav a{display:block;text-decoration:none;color:var(--mute);padding:5px 0;font-size:15px}
+.doc nav a:hover{color:var(--ink)}
+.doc h2{margin-top:48px;font-size:30px}.doc h3{margin:26px 0 8px;font-size:21px}
+.doc ul,.doc ol{padding-left:22px}
+@media(max-width:820px){.hero .wrap,.doc{grid-template-columns:1fr}.doc nav{position:static}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-2px)}}
+</style><script>
+(function(){var k="cg-theme",r=document.documentElement;try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s;else if(matchMedia("(prefers-color-scheme: dark)").matches)r.dataset.theme="dark"}catch(e){}
+addEventListener("DOMContentLoaded",function(){document.getElementById("tg").onclick=function(){var n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem(k,n)}catch(e){}}})})();</script></head><body><header class="nav"><b>Coffee Ghar</b>
+<a href="index.html#problem">Problem</a><a href="index.html#architecture">Architecture</a><a href="index.html#matrix">Feature matrix</a><a href="index.html#roadmap">Roadmap</a><a href="documentation.html">Documentation</a>
+<button class="t" id="tg" type="button">Light / dark</button></header>
+<div class="wrap doc"><nav aria-label="Contents"><b>Contents</b>
+<a href="#manual">User manual</a><a href="#day">A day in the life</a><a href="#tech">Technical architecture</a><a href="#api">API reference</a><a href="#run">Run it locally</a></nav>
+<main>
+<h2 id="manual" style="margin-top:0">User manual</h2>
+<h3>Demo logins</h3>
+<table><thead><tr><th>Role</th><th>Email</th><th>Password</th></tr></thead><tbody>
+<tr><td>Admin</td><td><code>admin@coffeeghar.test</code></td><td><code>Admin#12345</code></td></tr>
+<tr><td>Customer</td><td><code>customer@coffeeghar.test</code></td><td><code>Demo#12345</code></td></tr></tbody></table>
+<h3>Coupons</h3>
+<ul><li><code>WELCOME10</code>: 10% off.</li><li><code>GHAR100</code>: Rs 100 off.</li><li><code>FESTIVE25</code>: 25% off with a minimum spend.</li><li><code>EXPIRED20</code>: shows the expiry error on purpose.</li></ul>
+<h3>As a shopper</h3>
+<ol><li>Browse or search on Products. Filter by category, sort by price, tick In stock only.</li><li>Open a product, choose a quantity, add it to the cart. Guests can fill a cart.</li><li>In the cart, apply a coupon. Totals come from the server.</li><li>Sign in, enter an address at Checkout, place the order, then pay with the mock payment button.</li><li>Orders shows history and lets you cancel a pending order.</li></ol>
+<h3>As an admin</h3>
+<ol><li>Overview shows revenue, orders and low-stock items.</li><li>Products: create, edit, deactivate; adjust stock by a delta or set it.</li><li>Orders: move an order forward (Confirm, Ship, Deliver) or cancel it.</li><li>Customers: order count and spend per customer.</li></ol>
+<p>Payments are a mock. No card details are collected.</p>
+
+<h2 id="day">A day in the life</h2>
+<p>Asha opens Coffee Ghar on her phone and searches "Coorg". She adds a bag of single-estate beans and a brass filter to her cart, applies <code>WELCOME10</code> and signs in. The cart shows free shipping because she crossed Rs 999. She places the order, taps the mock pay button, and the order turns Confirmed.</p>
+<p>Meanwhile Ravi, the store admin, sees the order in the dashboard, marks it Shipped, and later Delivered. When the last bag of a roast sells, its stock shows zero and the product page switches to Out of stock. If Ravi had cancelled Asha's order before shipping, the stock and the coupon use would have returned automatically.</p>
+
+<h2 id="tech">Technical architecture</h2>
+<p>Next.js 16 (App Router) serves pages and the REST API. Prisma talks to PostgreSQL. State is split deliberately: the cart lives in the browser, everything authoritative lives in the database.</p>
+<h3>The last unit</h3>
+<pre><code>BEGIN;
+UPDATE "Product" SET stock = stock - $qty
+ WHERE id = $id AND active AND stock &gt;= $qty;   -- 0 rows =&gt; ROLLBACK, 409
+-- coupon claim: UPDATE ... WHERE usedCount &lt; maxUses
+INSERT INTO "Order" ...;   -- UNIQUE (userId, idempotencyKey)
+COMMIT;</code></pre>
+<p>The row lock makes the second buyer wait, then re-check against the new stock of zero. Lines lock in a stable order so carts cannot deadlock.</p>
+<h3>Other guarantees</h3>
+<ul><li>Idempotency-Key on checkout; replays return the original order.</li><li>Webhook events deduplicated by a unique event id; HMAC-SHA256 signature check.</li><li>Money in integer paise; order lines snapshot name and price.</li><li>Sessions: signed JWT in an httpOnly SameSite=Lax cookie; role re-read from the database each request.</li></ul>
+
+<h2 id="api">API reference</h2>
+<p>Interactive reference: <a href="https://coffee-ghar.vercel.app/api-docs">https://coffee-ghar.vercel.app/api-docs</a>. Errors share one envelope: <code>{ "error": { "code", "message", "details" } }</code>.</p>
+<table><thead><tr><th>Method and path</th><th>Purpose</th></tr></thead><tbody>
+<tr><td><code>POST /api/auth/register</code>, <code>login</code>, <code>logout</code>; <code>GET /api/auth/me</code></td><td>Account and session</td></tr>
+<tr><td><code>GET /api/products</code></td><td>Search, filter (category, inStock), sort, page, pageSize</td></tr>
+<tr><td><code>GET /api/products/:slug</code>, <code>GET /api/categories</code></td><td>Detail and categories</td></tr>
+<tr><td><code>POST /api/cart/price</code></td><td>Server-authoritative quote</td></tr>
+<tr><td><code>POST /api/checkout</code></td><td>Place order. Header Idempotency-Key required. 201, 200 replay, 409, 422</td></tr>
+<tr><td><code>GET /api/orders</code>, <code>/api/orders/:id</code>; <code>POST .../cancel</code>, <code>.../pay</code></td><td>Own orders, cancel, mock payment</td></tr>
+<tr><td><code>POST /api/webhooks/payment</code></td><td>Signed provider event, deduplicated</td></tr>
+<tr><td><code>/api/admin/*</code></td><td>stats, products CRUD, stock, orders, status, customers (ADMIN only)</td></tr></tbody></table>
+<h3>Status codes</h3>
+<p>400 validation, 401 not signed in, 403 wrong role, 404 missing, 409 conflict (OUT_OF_STOCK), 422 business rule (INVALID_COUPON, INVALID_TRANSITION), 500 unexpected.</p>
+
+<h2 id="run">Run it locally</h2>
+<pre><code>git clone https://github.com/chandrakantajena07/coffee-ghar
+cd coffee-ghar
+cp .env.example .env
+docker compose up --build     # app on http://localhost:3000
+npm test                      # 13 tests, needs DATABASE_URL</code></pre>
+</main></div>
+<footer><div class="wrap">Coffee Ghar is a fictional store built as a full-stack engineering assignment. Payments are a mock and all data is synthetic. Photos by Unsplash contributors.</div></footer></body></html>

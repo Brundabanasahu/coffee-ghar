@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coffee Ghar: a checkout that never oversells</title><meta name="description" content="Coffee Ghar: a full-stack e-commerce platform for Indian specialty coffee, with a last-unit-safe checkout.">
+<style>
+:root{--bg:#fbfaf7;--bg2:#f1ede6;--ink:#1f130d;--mute:#5c5348;--acc:#d97706;--accink:#8a4a02;--dark:#2b1810;--on-dark:#fbfaf7;--ok:#2f6f4e;--warn:#b45309;--road:#6b4a2f;--r:14px}
+[data-theme=dark]{--bg:#16100c;--bg2:#241a14;--ink:#f3ede4;--mute:#b9ad9f;--acc:#f59e0b;--accink:#fbbf24;--dark:#0e0a07;--on-dark:#f3ede4;--ok:#6fcf8a;--warn:#f5c35b;--road:#c9a27a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,"Segoe UI",Calibri,sans-serif}
+h1,h2,h3{font-family:Georgia,Cambria,serif;line-height:1.15;margin:0}
+a{color:var(--accink)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:20px;padding:14px 24px;max-width:1040px;margin:0 auto;flex-wrap:wrap}
+header.nav b{font:700 20px Georgia,serif;margin-right:auto}
+header.nav a{text-decoration:none;color:var(--mute);font-size:15px}
+header.nav a:hover{color:var(--ink)}
+button.t{font:inherit;font-size:14px;background:var(--bg2);color:var(--ink);border:0;border-radius:8px;padding:6px 12px;cursor:pointer}
+.hero{background:var(--dark);color:var(--on-dark);padding:72px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,60px)}
+.hero p{color:#e4d9cb;font-size:19px;margin:18px 0 28px}
+.btn{display:inline-block;background:var(--acc);color:#1f130d;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px;margin:0 10px 10px 0}
+.btn.alt{background:transparent;color:var(--on-dark);box-shadow:inset 0 0 0 1.5px #8a7a6a}
+.hero img{width:100%;border-radius:var(--r);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+section{padding:64px 0}
+section.alt{background:var(--bg2)}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:14px}
+.lead{color:var(--mute);max-width:720px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:var(--bg2);border-radius:var(--r);padding:22px}
+section.alt .card{background:var(--bg)}
+.card h3{font-size:20px;margin-bottom:8px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.stat b{display:block;font:700 44px Georgia,serif;color:var(--accink)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{text-align:left;padding:12px 14px;vertical-align:top}
+th{background:var(--dark);color:var(--on-dark);font-weight:600}
+th:first-child{border-radius:8px 0 0 8px}th:last-child{border-radius:0 8px 8px 0}
+tr:nth-child(even) td{background:var(--bg2)}
+section.alt tr:nth-child(even) td{background:var(--bg)}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:99px;padding:2px 12px;white-space:nowrap}
+.built{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.partial{background:color-mix(in srgb,var(--warn) 22%,transparent);color:var(--warn)}
+.road{background:color-mix(in srgb,var(--road) 22%,transparent);color:var(--road)}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.shots figure{margin:0}.shots img{width:100%;border-radius:var(--r)}
+.shots figcaption{color:var(--mute);font-size:15px;margin-top:8px}
+pre{background:var(--dark);color:var(--on-dark);padding:18px;border-radius:var(--r);overflow:auto;font:15px/1.5 Consolas,"Courier New",monospace}
+code{font-family:Consolas,"Courier New",monospace;font-size:.92em;background:var(--bg2);padding:1px 6px;border-radius:6px}
+pre code{background:none;padding:0}
+svg text{font-family:Inter,system-ui,sans-serif}
+.cta{background:var(--dark);color:var(--on-dark);text-align:center;padding:72px 0}
+.cta p{color:#e4d9cb}
+footer{padding:28px 0;color:var(--mute);font-size:15px}
+.doc{display:grid;grid-template-columns:230px 1fr;gap:40px;padding-top:30px}
+.doc nav{position:sticky;top:70px;align-self:start}
+.doc nav a{display:block;text-decoration:none;color:var(--mute);padding:5px 0;font-size:15px}
+.doc nav a:hover{color:var(--ink)}
+.doc h2{margin-top:48px;font-size:30px}.doc h3{margin:26px 0 8px;font-size:21px}
+.doc ul,.doc ol{padding-left:22px}
+@media(max-width:820px){.hero .wrap,.doc{grid-template-columns:1fr}.doc nav{position:static}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-2px)}}
+</style><script>
+(function(){var k="cg-theme",r=document.documentElement;try{var s=localStorage.getItem(k);if(s)r.dataset.theme=s;else if(matchMedia("(prefers-color-scheme: dark)").matches)r.dataset.theme="dark"}catch(e){}
+addEventListener("DOMContentLoaded",function(){document.getElementById("tg").onclick=function(){var n=r.dataset.theme==="dark"?"light":"dark";r.dataset.theme=n;try{localStorage.setItem(k,n)}catch(e){}}})})();</script></head><body><header class="nav"><b>Coffee Ghar</b>
+<a href="index.html#problem">Problem</a><a href="index.html#architecture">Architecture</a><a href="index.html#matrix">Feature matrix</a><a href="index.html#roadmap">Roadmap</a><a href="documentation.html">Documentation</a>
+<button class="t" id="tg" type="button">Light / dark</button></header>
+<div class="hero"><div class="wrap"><div>
+<h1>Indian specialty coffee, and a checkout that never oversells.</h1>
+<p>Coffee Ghar is a complete mini e-commerce platform: storefront, admin dashboard and REST API. When two people reach for the last bag at the same instant, exactly one of them gets it.</p>
+<a class="btn" href="https://coffee-ghar.vercel.app">Try the live store</a><a class="btn alt" href="documentation.html">Read the documentation</a></div>
+<img src="img/01-home.jpg" alt="Coffee Ghar home page"></div></div>
+
+<section id="problem"><div class="wrap"><h2>The problem</h2>
+<p class="lead">Most demo shops break exactly where real shops are hardest: concurrency. Two buyers, one unit, and the naive read-then-write code sells it twice.</p>
+<div class="grid">
+<div class="card"><h3>Overselling</h3><p>Checking stock and then updating it leaves a gap. Under load, both buyers pass the check.</p></div>
+<div class="card"><h3>Double submits</h3><p>A double-click or a network retry creates two orders and charges twice.</p></div>
+<div class="card"><h3>Duplicate callbacks</h3><p>Payment providers deliver the same webhook more than once. Naive handlers act each time.</p></div>
+<div class="card"><h3>Trusting the browser</h3><p>Prices and totals sent from the client can be edited by the client.</p></div></div></div></section>
+
+<section class="alt" id="product"><div class="wrap"><h2>The product</h2>
+<p class="lead">Three surfaces on one codebase, with the transactional rules enforced by the database.</p>
+<div class="grid">
+<div class="card stat"><b>41</b><p>products across 5 categories, priced in rupees</p></div>
+<div class="card stat"><b>25</b><p>REST endpoints with an OpenAPI spec</p></div>
+<div class="card stat"><b>13/13</b><p>tests passing on real Postgres, including races</p></div>
+<div class="card stat"><b>0</b><p>oversold units in a 10-buyer, 3-unit burst</p></div></div>
+<div class="shots" style="margin-top:32px">
+<figure><img src="img/02-listing.jpg" alt="Product listing"><figcaption>Search, filter, sort and paginate the catalogue.</figcaption></figure>
+<figure><img src="img/03-product.jpg" alt="Product page"><figcaption>Live stock, real photos, INR prices.</figcaption></figure>
+<figure><img src="img/04-admin-overview.jpg" alt="Admin overview"><figcaption>Admin metrics: revenue, orders, low stock.</figcaption></figure>
+<figure><img src="img/06-admin-inventory.jpg" alt="Admin inventory"><figcaption>Atomic stock adjustments that never go below zero.</figcaption></figure></div></div></section>
+
+<section id="architecture"><div class="wrap"><h2>Architecture</h2>
+<p class="lead">One deployable. Routes stay thin, domain logic lives in its own folder so it can be lifted into a service later.</p>
+<svg viewBox="0 0 960 330" role="img" aria-label="Architecture diagram" style="width:100%;height:auto">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--mute)"/></marker></defs>
+<rect x="0" y="10" width="960" height="95" rx="12" fill="var(--bg2)"/><rect x="0" y="120" width="960" height="95" rx="12" fill="var(--bg2)"/><rect x="0" y="230" width="960" height="95" rx="12" fill="var(--bg2)"/>
+<text x="16" y="30" font-size="14" fill="var(--mute)">Client</text><text x="16" y="140" font-size="14" fill="var(--mute)">Server (one Next.js deployable)</text><text x="16" y="250" font-size="14" fill="var(--mute)">Data</text>
+<g fill="none" stroke="var(--mute)" stroke-width="2" marker-end="url(#ah)">
+<path d="M240 82V150"/><path d="M480 82V150"/><path d="M360 170H400"/>
+<path d="M465 190V260"/><path d="M530 280H570"/><path d="M200 190V260"/></g>
+<g font-size="16" text-anchor="middle">
+<rect x="150" y="42" width="180" height="40" rx="10" fill="var(--dark)"/><text x="240" y="68" fill="var(--on-dark)">Storefront pages</text>
+<rect x="390" y="42" width="180" height="40" rx="10" fill="var(--dark)"/><text x="480" y="68" fill="var(--on-dark)">Admin dashboard</text>
+<rect x="150" y="150" width="210" height="40" rx="10" fill="var(--acc)"/><text x="255" y="176" fill="#1f130d">REST route handlers</text>
+<rect x="400" y="150" width="290" height="40" rx="10" fill="var(--acc)"/><text x="545" y="176" fill="#1f130d">Domain logic: pricing, orders</text>
+<rect x="400" y="260" width="130" height="40" rx="10" fill="var(--dark)"/><text x="465" y="286" fill="var(--on-dark)">Prisma</text>
+<rect x="570" y="260" width="240" height="40" rx="10" fill="var(--dark)"/><text x="690" y="286" fill="var(--on-dark)">PostgreSQL (Neon)</text>
+<rect x="130" y="260" width="140" height="40" rx="10" fill="var(--dark)"/><text x="200" y="286" fill="var(--on-dark)">Mock payments</text></g></svg>
+<pre><code>UPDATE "Product" SET stock = stock - $qty
+WHERE id = $id AND active AND stock &gt;= $qty;
+-- zero rows updated  =&gt;  409 OUT_OF_STOCK, whole transaction rolls back</code></pre></div></section>
+
+<section class="alt" id="matrix"><div class="wrap"><h2>Requirements and status</h2>
+<p class="lead">Every requirement in the brief, mapped to what was actually built. Nothing is marked complete that is not.</p>
+<table><thead><tr><th>Requirement</th><th>What was built</th><th>Status</th></tr></thead><tbody>
+<tr><td>Storefront: search, filter, sort, pagination</td><td>Listing page with all four, loading, empty and error states</td><td><span class="tag built">Built</span></td></tr>
+<tr><td>Cart and checkout</td><td>Persistent client cart, server-priced, address form, coupon field</td><td><span class="tag built">Built</span></td></tr>
+<tr><td>Admin dashboard</td><td>Metrics, product CRUD, stock, orders, customers</td><td><span class="tag built">Built</span></td></tr>
+<tr><td>Auth and roles</td><td>argon2id, JWT cookie, role re-read per request</td><td><span class="tag built">Built</span></td></tr>
+<tr><td>Last-unit race safety</td><td>Atomic conditional UPDATE in one transaction, proven by tests</td><td><span class="tag built">Built</span></td></tr>
+<tr><td>Idempotent checkout</td><td>Idempotency-Key with a unique index</td><td><span class="tag built">Built</span></td></tr>
+<tr><td>Coupons</td><td>Percent and fixed, caps, per-user limit, expiry</td><td><span class="tag built">Built</span></td></tr>
+<tr><td>Order lifecycle</td><td>Guarded state machine, cancel restocks</td><td><span class="tag built">Built</span></td></tr>
+<tr><td>Payments</td><td>Mock payment and HMAC-signed webhook. No real provider.</td><td><span class="tag partial">Partial</span></td></tr>
+<tr><td>Abuse protection</td><td>Validation and role checks. No login rate limit or CSRF token yet.</td><td><span class="tag partial">Partial</span></td></tr>
+<tr><td>Email notifications</td><td>Not implemented</td><td><span class="tag road">Roadmap</span></td></tr>
+<tr><td>Search at 100k products</td><td>ILIKE today; index and engine plan documented</td><td><span class="tag road">Roadmap</span></td></tr></tbody></table></div></section>
+
+<section id="roadmap"><div class="wrap"><h2>Roadmap</h2>
+<div class="grid">
+<div class="card"><h3>1. Real payments</h3><p>A payment provider with reserve-then-pay stock holds.</p></div>
+<div class="card"><h3>2. Hardening</h3><p>Login rate limiting, CSRF tokens, email verification.</p></div>
+<div class="card"><h3>3. Scale</h3><p>Search index, CDN and ISR for catalogue pages, Redis caching.</p></div>
+<div class="card"><h3>4. Async work</h3><p>Queue and outbox for emails and invoices.</p></div></div></div></section>
+
+<section class="alt" id="deploy"><div class="wrap"><h2>Deployment</h2>
+<p class="lead">The application runs on Vercel with a Neon Postgres database. A Dockerfile and docker-compose file run the same app with a local database.</p>
+<p>Source and setup instructions: <a href="https://github.com/chandrakantajena07/coffee-ghar">https://github.com/chandrakantajena07/coffee-ghar</a></p></div></section>
+
+<div class="cta"><div class="wrap"><h2>Drive the real thing</h2>
+<p>Sign in as the demo admin or customer, buy something, then watch it appear in the dashboard. Credentials are in the documentation.</p>
+<a class="btn" href="https://coffee-ghar.vercel.app">Open Coffee Ghar</a><a class="btn alt" href="documentation.html#manual">Demo logins</a></div></div>
+<footer><div class="wrap">Coffee Ghar is a fictional store built as a full-stack engineering assignment. Payments are a mock and all data is synthetic. Photos by Unsplash contributors.</div></footer></body></html>

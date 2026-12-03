@@ -207,3 +207,5 @@ button:active {
     animation: none;
   }
 }
+
+html, body { overflow-x: clip; }

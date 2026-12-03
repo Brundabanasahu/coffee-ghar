@@ -6,8 +6,9 @@ A production-minded mini e-commerce platform for a fictional specialty-coffee br
 
 | | |
 |---|---|
-| **Live app** | _see the link in the repository description / submission email_ |
-| **API docs** | `/api-docs` (Swagger UI) · raw spec: [`public/openapi.json`](public/openapi.json) |
+| **Live app** | https://brewhaus-store-beige.vercel.app |
+| **Admin dashboard** | https://brewhaus-store-beige.vercel.app/admin (use the admin demo login below) |
+| **API docs** | https://brewhaus-store-beige.vercel.app/api-docs (Swagger UI) · raw spec: [`public/openapi.json`](public/openapi.json) |
 | **System design note** | [`docs/SYSTEM_DESIGN.md`](docs/SYSTEM_DESIGN.md) |
 
 ## Demo credentials

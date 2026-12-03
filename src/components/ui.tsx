@@ -4,7 +4,7 @@ import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAt
 const cx = (...c: (string | false | undefined | null)[]) => c.filter(Boolean).join(" ");
 
 const btn =
-  "inline-flex items-center justify-center gap-2 rounded-full px-5 min-h-11 text-[15px] font-semibold transition disabled:opacity-50 disabled:cursor-not-allowed";
+  "inline-flex items-center justify-center gap-2 rounded-full px-5 min-h-11 text-[15px] font-semibold transition hover:shadow-md disabled:opacity-50 disabled:cursor-not-allowed";
 const variants = {
   primary: "bg-accent text-accentink hover:brightness-110 active:brightness-95",
   secondary: "border border-line bg-surface text-ink hover:bg-surface2",

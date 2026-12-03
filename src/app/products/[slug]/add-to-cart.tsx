@@ -45,7 +45,7 @@ export function AddToCart({ productId, stock, name, priceCents }: { productId: s
         </Button>
       </div>
       {/* Sticky bar for phones: the primary action is always one thumb away. */}
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-line bg-bg/95 px-4 py-3 backdrop-blur md:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 glass-bar border-t border-line px-4 py-3 md:hidden">
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm text-ink2">{name}</p>
           <p className="font-semibold">{fmt(priceCents)}</p>

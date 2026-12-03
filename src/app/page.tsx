@@ -20,7 +20,7 @@ export default async function Home() {
 
   return (
     <div className="space-y-16 pb-4 pt-6 sm:space-y-20 sm:pt-10">
-      <section className="grid items-center gap-8 overflow-hidden rounded-3xl bg-accentsoft px-6 py-10 sm:px-12 sm:py-14 md:grid-cols-2">
+      <section className="grid items-center gap-8 hero-bg overflow-hidden rounded-3xl px-6 py-10 sm:px-12 sm:py-14 md:grid-cols-2">
         <div>
           <p className="text-sm font-semibold uppercase tracking-widest text-accent">Namaste · Grown in India · Roasted to order</p>
           <h1 className="mt-3 text-4xl font-semibold leading-[1.05] sm:text-6xl">Coffee worth slowing down for.</h1>
@@ -41,7 +41,7 @@ export default async function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="promo" className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-ink p-6 text-bg sm:flex-row sm:items-center sm:px-10">
+      <section aria-labelledby="promo" className="flex flex-col items-start justify-between gap-4 promo-bg reveal rounded-2xl p-6 sm:flex-row sm:items-center sm:px-10">
         <div>
           <h2 id="promo" className="text-2xl">
             Welcome offer: 10% off your first order, or ₹100 off over ₹1,000
@@ -55,7 +55,7 @@ export default async function Home() {
         </Link>
       </section>
 
-      <section aria-labelledby="cats">
+      <section aria-labelledby="cats" className="reveal">
         <h2 id="cats" className="text-3xl">
           Shop by category
         </h2>

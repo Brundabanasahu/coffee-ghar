@@ -108,3 +108,66 @@ h1, h2, h3 {
     animation: none;
   }
 }
+
+/* ---- Glass, warmth and motion (progressive enhancement; all respect reduced motion) ---- */
+.glass {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.glass-bar {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+}
+/* Warm hero: soft saffron and terracotta glows over the tint. */
+.hero-bg {
+  background:
+    radial-gradient(60% 80% at 85% 10%, color-mix(in srgb, #f2a93b 38%, transparent), transparent 60%),
+    radial-gradient(50% 70% at 5% 100%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 65%),
+    var(--accent-soft);
+}
+.promo-bg {
+  background: linear-gradient(110deg, #2a1a12 0%, #4a2a1a 55%, #8a3d1c 100%);
+  color: #fbf3ea;
+}
+main {
+  animation: page-in 0.4s ease-out both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+button,
+a {
+  transition-property: background-color, color, border-color, box-shadow, transform, filter, opacity;
+  transition-duration: 0.18s;
+}
+button:active {
+  transform: scale(0.97);
+}
+@media (prefers-reduced-motion: reduce) {
+  main,
+  .reveal {
+    animation: none;
+  }
+  button:active {
+    transform: none;
+  }
+}

@@ -24,7 +24,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="pointer-events-none fixed inset-x-0 bottom-20 z-50 flex flex-col items-center gap-2 px-4 md:bottom-6 md:items-end md:px-6" role="status" aria-live="polite">
         {toasts.map((t) => (
-          <div key={t.id} className="toast-in pointer-events-auto flex max-w-sm items-center gap-3 rounded-2xl border border-line bg-surface p-3.5 pr-2 shadow-xl">
+          <div key={t.id} className="toast-in pointer-events-auto flex max-w-sm items-center gap-3 rounded-2xl glass p-3.5 pr-2 shadow-xl">
             <CheckCircle2 className="h-5 w-5 shrink-0 text-ok" aria-hidden />
             <p className="text-sm">{t.message}</p>
             {t.href && <Link href={t.href} className="shrink-0 rounded-full bg-accent px-3 py-1.5 text-sm font-semibold text-accentink">{t.action ?? "View"}</Link>}

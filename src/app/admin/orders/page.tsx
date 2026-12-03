@@ -22,7 +22,7 @@ function OrderRow({ o }: { o: OrderData }) {
   const err = m.error instanceof ClientApiError ? m.error.message : null;
   const a = o.shippingAddress;
   return (
-    <li className="rounded-2xl border border-line bg-surface">
+    <li className="glass rounded-2xl">
       <div className="flex flex-wrap items-center justify-between gap-3 p-4">
         <button className="text-left" onClick={() => setOpen(!open)} aria-expanded={open}>
           <p className="font-semibold">{o.number}</p>
@@ -79,7 +79,7 @@ export default function AdminOrders() {
       </div>
       {list.isError ? <ErrorBox message="Couldn't load orders." retry={() => list.refetch()} /> : !list.data ? <div className="skeleton h-72" /> : list.data.orders.length === 0 ? <EmptyState title="No orders match" /> : (
         <>
-          <ul className="space-y-3">{list.data.orders.map((o) => <OrderRow key={o.id} o={o} />)}</ul>
+          <ul className="stagger space-y-3">{list.data.orders.map((o) => <OrderRow key={o.id} o={o} />)}</ul>
           <div className="flex items-center justify-center gap-3">
             <Button variant="secondary" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</Button>
             <span className="text-sm text-ink2">Page {page} of {list.data.totalPages}</span>

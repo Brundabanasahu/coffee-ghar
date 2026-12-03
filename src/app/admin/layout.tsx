@@ -19,7 +19,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     );
   }
   return (
-    <div className="grid gap-6 py-8 md:grid-cols-[200px_1fr] md:gap-10">
+    <div className="admin-bg -mx-4 grid gap-6 px-4 py-8 sm:-mx-6 sm:px-6 md:grid-cols-[210px_1fr] md:gap-10">
       <AdminNav />
       <div className="min-w-0">{children}</div>
     </div>

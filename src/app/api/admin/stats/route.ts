@@ -18,6 +18,13 @@ export const GET = route(async () => {
     db.order.findMany({ where: { paymentStatus: "PAID", status: { not: "CANCELLED" }, createdAt: { gte: dayStart } }, select: { createdAt: true, totalCents: true } }),
   ]);
   // Revenue per day for the sparkline, zero-filled so the line has no gaps.
+  const wk = (n: number) => new Date(Date.now() - n * 24 * 3600 * 1000);
+  const [orders7, ordersPrev7, customers7, customersPrev7] = await Promise.all([
+    db.order.count({ where: { createdAt: { gte: wk(7) } } }),
+    db.order.count({ where: { createdAt: { gte: wk(14), lt: wk(7) } } }),
+    db.user.count({ where: { role: "CUSTOMER", createdAt: { gte: wk(7) } } }),
+    db.user.count({ where: { role: "CUSTOMER", createdAt: { gte: wk(14), lt: wk(7) } } }),
+  ]);
   const daily = Array.from({ length: days }, (_, i) => {
     const d = new Date(dayStart); d.setDate(d.getDate() + i);
     const next = new Date(d); next.setDate(next.getDate() + 1);
@@ -32,5 +39,6 @@ export const GET = route(async () => {
     byStatus: Object.fromEntries(byStatus.map((s) => [s.status, s._count])),
     recent,
     daily,
+    trends: { orders: [orders7, ordersPrev7], customers: [customers7, customersPrev7] },
   };
 });

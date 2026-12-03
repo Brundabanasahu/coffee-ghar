@@ -19,7 +19,12 @@ function Row({ p }: { p: P }) {
   return (
     <tr>
       <td className="p-4 font-medium">{p.name} {!p.active && <Badge>Inactive</Badge>}</td>
-      <td className={p.stock === 0 ? "font-semibold text-bad" : p.stock <= 5 ? "font-semibold text-warn" : ""}>{p.stock}</td>
+      <td className="w-44">
+        <span className={p.stock === 0 ? "font-semibold text-bad" : p.stock <= 5 ? "font-semibold text-warn" : "font-semibold"}>{p.stock}</span>
+        <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-surface2" aria-hidden>
+          <span className={`block h-full rounded-full transition-all duration-500 ${p.stock === 0 ? "bg-bad" : p.stock <= 5 ? "bg-warn" : "bg-ok"}`} style={{ width: `${Math.max(p.stock === 0 ? 0 : 4, Math.min(100, (p.stock / 100) * 100))}%` }} />
+        </span>
+      </td>
       <td className="py-2">
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="secondary" className="min-w-11 px-3" onClick={() => m.mutate({ delta: -1 })} disabled={m.isPending || p.stock === 0} aria-label={`Remove one ${p.name}`}>−1</Button>
@@ -49,10 +54,10 @@ export default function Inventory() {
       <label className="flex min-h-10 items-center gap-3 text-[15px]"><input type="checkbox" className="h-5 w-5 accent-[var(--accent)]" checked={low} onChange={(e) => setLow(e.target.checked)} /> Show low stock only (5 or fewer)</label>
       {q.isError ? <ErrorBox message="Couldn't load inventory." retry={() => q.refetch()} /> : !items ? <div className="skeleton h-72" /> : (
         <>
-          <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
+          <div className="glass overflow-x-auto rounded-2xl">
             <table className="w-full min-w-[680px] text-left text-[15px]">
               <thead className="border-b border-line text-sm text-ink2"><tr><th className="p-4">Product</th><th>In stock</th><th>Adjust</th></tr></thead>
-              <tbody className="divide-y divide-line">{items.map((p) => <Row key={p.id} p={p} />)}{items.length === 0 && <tr><td colSpan={3} className="p-6 text-center text-ink2">Nothing low on this page.</td></tr>}</tbody>
+              <tbody className="stagger divide-y divide-line">{items.map((p) => <Row key={p.id} p={p} />)}{items.length === 0 && <tr><td colSpan={3} className="p-6 text-center text-ink2">Nothing low on this page.</td></tr>}</tbody>
             </table>
           </div>
           <div className="flex items-center justify-center gap-3">

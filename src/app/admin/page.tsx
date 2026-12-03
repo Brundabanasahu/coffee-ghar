@@ -1,5 +1,6 @@
 "use client";
 import { useQuery } from "@tanstack/react-query";
+import { Minus, TrendingDown, TrendingUp, Banknote, ShoppingBag, Users, Package } from "lucide-react";
 import Link from "next/link";
 import { Card, ErrorBox } from "@/components/ui";
 import { StatusBadge, type OrderData } from "@/components/order-view";
@@ -11,8 +12,17 @@ type Stats = {
   lowStock: { id: string; name: string; stock: number }[];
   byStatus: Record<string, number>;
   daily: { date: string; cents: number }[];
+  trends: { orders: [number, number]; customers: [number, number] };
   recent: { id: string; number: string; customerName: string; totalCents: number; status: OrderData["status"]; createdAt: string }[];
 };
+
+function Trend({ cur, prev }: { cur: number; prev: number }) {
+  if (cur === 0 && prev === 0) return <span className="flex items-center gap-1 text-xs opacity-80"><Minus className="h-3.5 w-3.5" aria-hidden /> No change vs last week</span>;
+  if (prev === 0) return <span className="flex items-center gap-1 text-xs font-semibold"><TrendingUp className="h-3.5 w-3.5" aria-hidden /> New this week</span>;
+  const pct = Math.round(((cur - prev) / prev) * 100);
+  const Up = pct >= 0 ? TrendingUp : TrendingDown;
+  return <span className="flex items-center gap-1 text-xs font-semibold"><Up className="h-3.5 w-3.5" aria-hidden /> {pct >= 0 ? "+" : ""}{pct}% vs last week</span>;
+}
 
 function Sparkline({ data }: { data: { date: string; cents: number }[] }) {
   const max = Math.max(...data.map((d) => d.cents), 1);
@@ -36,26 +46,33 @@ export default function AdminOverview() {
   const q = useQuery({ queryKey: ["admin-stats"], queryFn: () => api<Stats>("/api/admin/stats") });
   if (q.isError) return <ErrorBox message="Couldn't load metrics." retry={() => q.refetch()} />;
   const s = q.data;
+  const half = (d: Stats["daily"]) => [d.slice(7).reduce((n, x) => n + x.cents, 0), d.slice(0, 7).reduce((n, x) => n + x.cents, 0)] as const;
   const cards = s && [
-    { l: "Revenue (paid)", v: fmt(s.revenueCents) }, { l: "Orders", v: s.orders },
-    { l: "Customers", v: s.customers }, { l: "Active products", v: s.products },
+    { l: "Revenue (paid)", v: fmt(s.revenueCents), cls: "tile-rev", Icon: Banknote, t: <Trend cur={half(s.daily)[0]} prev={half(s.daily)[1]} /> },
+    { l: "Orders", v: s.orders, cls: "tile-ord", Icon: ShoppingBag, t: <Trend cur={s.trends.orders[0]} prev={s.trends.orders[1]} /> },
+    { l: "Customers", v: s.customers, cls: "tile-cus", Icon: Users, t: <Trend cur={s.trends.customers[0]} prev={s.trends.customers[1]} /> },
+    { l: "Active products", v: s.products, cls: "tile-prd", Icon: Package, t: <span className="text-xs opacity-80">In the catalogue</span> },
   ];
   return (
     <div className="space-y-6">
       <h1 className="text-4xl">Overview</h1>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {(cards ?? [0, 1, 2, 3]).map((c, i) =>
-          typeof c === "number" ? <div key={i} className="skeleton h-24" /> : (
-            <Card key={c.l} className="p-5"><p className="text-sm text-ink2">{c.l}</p><p className="mt-1 font-display text-3xl font-semibold">{c.v}</p></Card>
+          typeof c === "number" ? <div key={i} className="skeleton h-28" /> : (
+            <div key={c.l} className={`tile ${c.cls} p-5 transition hover:-translate-y-0.5`}>
+              <div className="flex items-center justify-between"><p className="text-sm opacity-90">{c.l}</p><c.Icon className="h-5 w-5 opacity-80" aria-hidden /></div>
+              <p className="mt-1 font-display text-3xl font-semibold">{c.v}</p>
+              <div className="mt-1">{c.t}</div>
+            </div>
           ),
         )}
       </div>
-      <Card className="p-5">
+      <Card className="glass p-5">
         <h2 className="text-xl">Revenue trend</h2>
         <div className="mt-3">{s ? <Sparkline data={s.daily} /> : <div className="skeleton h-24" />}</div>
       </Card>
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="p-5">
+        <Card className="glass p-5">
           <h2 className="text-xl">Orders by status</h2>
           <ul className="mt-3 space-y-2">
             {(["PENDING", "CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED"] as const).map((st) => (
@@ -63,7 +80,7 @@ export default function AdminOverview() {
             ))}
           </ul>
         </Card>
-        <Card className="p-5">
+        <Card className="glass p-5">
           <h2 className="text-xl">Low stock</h2>
           {s && s.lowStock.length === 0 && <p className="mt-3 text-ink2">Everything is well stocked.</p>}
           <ul className="mt-3 space-y-2">
@@ -74,9 +91,9 @@ export default function AdminOverview() {
           <Link href="/admin/inventory" className="mt-4 inline-block text-sm font-semibold text-accent">Manage inventory</Link>
         </Card>
       </div>
-      <Card className="p-5">
+      <Card className="glass p-5">
         <div className="flex justify-between"><h2 className="text-xl">Recent orders</h2><Link href="/admin/orders" className="text-sm font-semibold text-accent">View all</Link></div>
-        <ul className="mt-3 divide-y divide-line">
+        <ul className="stagger mt-3 divide-y divide-line">
           {s?.recent.length === 0 && <li className="py-3 text-ink2">No orders yet.</li>}
           {s?.recent.map((o) => (
             <li key={o.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-[15px]">

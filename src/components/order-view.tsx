@@ -1,6 +1,5 @@
 import { Check } from "lucide-react";
 import { fmt } from "@/lib/money";
-import { Badge, statusTone } from "./ui";
 
 export type OrderData = {
   id: string;
@@ -19,7 +18,19 @@ export type OrderData = {
   items: { id: string; name: string; unitPriceCents: number; quantity: number }[];
 };
 
-export const StatusBadge = ({ s }: { s: OrderData["status"] }) => <Badge tone={statusTone[s]}>{s.charAt(0) + s.slice(1).toLowerCase()}</Badge>;
+const pill: Record<OrderData["status"], string> = {
+  PENDING: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+  CONFIRMED: "bg-indigo-500/15 text-indigo-800 dark:text-indigo-300",
+  SHIPPED: "bg-sky-500/15 text-sky-800 dark:text-sky-300",
+  DELIVERED: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300",
+  CANCELLED: "bg-rose-500/15 text-rose-800 dark:text-rose-300",
+};
+export const StatusBadge = ({ s }: { s: OrderData["status"] }) => (
+  <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${pill[s]}`}>
+    <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden />
+    {s.charAt(0) + s.slice(1).toLowerCase()}
+  </span>
+);
 
 const steps = ["PENDING", "CONFIRMED", "SHIPPED", "DELIVERED"] as const;
 

@@ -171,3 +171,39 @@ button:active {
     transform: none;
   }
 }
+
+/* ---- Admin look: warm backdrop so glass cards read, gradient stat tiles, staggered rows ---- */
+.admin-bg {
+  background:
+    radial-gradient(40% 35% at 90% 0%, color-mix(in srgb, #f2a93b 22%, transparent), transparent 70%),
+    radial-gradient(35% 30% at 0% 60%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%);
+}
+.tile {
+  color: #fffaf3;
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px -12px rgba(60, 25, 8, 0.55);
+}
+.tile-rev { background: linear-gradient(135deg, #b8481f, #e2733f 60%, #f2a93b); }
+.tile-ord { background: linear-gradient(135deg, #2a1a12, #5a3220); }
+.tile-cus { background: linear-gradient(135deg, #2f6b52, #4f9a78); }
+.tile-prd { background: linear-gradient(135deg, #7a4a1d, #b9772f); }
+.stagger > * {
+  animation: row-in 0.4s ease-out both;
+}
+.stagger > *:nth-child(2) { animation-delay: 0.04s; }
+.stagger > *:nth-child(3) { animation-delay: 0.08s; }
+.stagger > *:nth-child(4) { animation-delay: 0.12s; }
+.stagger > *:nth-child(5) { animation-delay: 0.16s; }
+.stagger > *:nth-child(6) { animation-delay: 0.2s; }
+.stagger > *:nth-child(n + 7) { animation-delay: 0.24s; }
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stagger > * {
+    animation: none;
+  }
+}

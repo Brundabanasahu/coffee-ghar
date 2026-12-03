@@ -1,0 +1,78 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Brewhaus API",
+    "version": "1.0.0",
+    "description": "REST API for the Brewhaus demo store. Auth is a signed httpOnly `session` cookie (POST /api/auth/login). All errors share one envelope: `{ \"error\": { \"code\", \"message\", \"details?\" } }`. Money is in integer cents. Payments are a MOCK."
+  },
+  "servers": [{ "url": "/" }],
+  "components": {
+    "securitySchemes": { "cookieAuth": { "type": "apiKey", "in": "cookie", "name": "session" } },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": { "type": "string", "example": "OUT_OF_STOCK" },
+              "message": { "type": "string" },
+              "details": { "type": "array", "items": { "type": "object", "properties": { "path": { "type": "string" }, "message": { "type": "string" } } } }
+            }
+          }
+        }
+      },
+      "CartItem": { "type": "object", "required": ["productId", "quantity"], "properties": { "productId": { "type": "string" }, "quantity": { "type": "integer", "minimum": 1, "maximum": 20 } } },
+      "OrderStatus": { "type": "string", "enum": ["PENDING", "CONFIRMED", "SHIPPED", "DELIVERED", "CANCELLED"] }
+    },
+    "responses": {
+      "Err": { "description": "Error", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } } }
+    }
+  },
+  "paths": {
+    "/api/auth/register": { "post": { "tags": ["Auth"], "summary": "Create a customer account (always role CUSTOMER) and sign in", "requestBody": { "content": { "application/json": { "schema": { "type": "object", "required": ["name", "email", "password"], "properties": { "name": { "type": "string" }, "email": { "type": "string" }, "password": { "type": "string", "minLength": 8 } } } } } }, "responses": { "201": { "description": "Created" }, "400": { "$ref": "#/components/responses/Err" }, "409": { "$ref": "#/components/responses/Err" } } } },
+    "/api/auth/login": { "post": { "tags": ["Auth"], "summary": "Sign in (sets session cookie)", "requestBody": { "content": { "application/json": { "schema": { "type": "object", "required": ["email", "password"], "properties": { "email": { "type": "string" }, "password": { "type": "string" } } } } } }, "responses": { "200": { "description": "OK" }, "401": { "$ref": "#/components/responses/Err" } } } },
+    "/api/auth/logout": { "post": { "tags": ["Auth"], "summary": "Sign out", "responses": { "200": { "description": "OK" } } } },
+    "/api/auth/me": { "get": { "tags": ["Auth"], "summary": "Current user or null", "responses": { "200": { "description": "OK" } } } },
+    "/api/categories": { "get": { "tags": ["Catalog"], "summary": "List categories with active product counts", "responses": { "200": { "description": "OK" } } } },
+    "/api/products": {
+      "get": {
+        "tags": ["Catalog"], "summary": "Search, filter, sort and paginate active products",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" } },
+          { "name": "category", "in": "query", "schema": { "type": "string" }, "description": "Category slug" },
+          { "name": "sort", "in": "query", "schema": { "type": "string", "enum": ["featured", "newest", "price-asc", "price-desc", "name"] } },
+          { "name": "inStock", "in": "query", "schema": { "type": "string", "enum": ["true", "false"] } },
+          { "name": "page", "in": "query", "schema": { "type": "integer", "default": 1 } },
+          { "name": "pageSize", "in": "query", "schema": { "type": "integer", "default": 12, "maximum": 48 } }
+        ],
+        "responses": { "200": { "description": "{ items, total, page, pageSize, totalPages }" }, "400": { "$ref": "#/components/responses/Err" } }
+      }
+    },
+    "/api/products/{slug}": { "get": { "tags": ["Catalog"], "summary": "Product detail with related products", "parameters": [{ "name": "slug", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "OK" }, "404": { "$ref": "#/components/responses/Err" } } } },
+    "/api/cart/price": { "post": { "tags": ["Cart"], "summary": "Server-authoritative cart pricing: subtotal, coupon discount, shipping, total, stock warnings", "requestBody": { "content": { "application/json": { "schema": { "type": "object", "required": ["items"], "properties": { "items": { "type": "array", "items": { "$ref": "#/components/schemas/CartItem" } }, "couponCode": { "type": "string", "nullable": true } } } } } }, "responses": { "200": { "description": "Quote" }, "422": { "$ref": "#/components/responses/Err" } } } },
+    "/api/checkout": {
+      "post": {
+        "tags": ["Orders"], "security": [{ "cookieAuth": [] }],
+        "summary": "Place an order (one DB transaction: re-price, reserve stock atomically, claim coupon, insert order)",
+        "description": "Requires an `Idempotency-Key` header. Repeating a key returns the original order (200, replayed=true). Stock is reserved with `UPDATE ... WHERE stock >= qty`, so of two simultaneous buyers of the last unit exactly one gets 201 and the other gets 409 OUT_OF_STOCK.",
+        "parameters": [{ "name": "Idempotency-Key", "in": "header", "required": true, "schema": { "type": "string", "minLength": 8 } }],
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object", "required": ["customerName", "customerEmail", "address", "items"], "properties": { "customerName": { "type": "string" }, "customerEmail": { "type": "string" }, "address": { "type": "object", "properties": { "line1": { "type": "string" }, "line2": { "type": "string" }, "city": { "type": "string" }, "state": { "type": "string" }, "postalCode": { "type": "string" }, "country": { "type": "string" } } }, "items": { "type": "array", "items": { "$ref": "#/components/schemas/CartItem" } }, "couponCode": { "type": "string", "nullable": true } } } } } },
+        "responses": { "201": { "description": "Order created" }, "200": { "description": "Replayed (same Idempotency-Key)" }, "401": { "$ref": "#/components/responses/Err" }, "409": { "$ref": "#/components/responses/Err" }, "422": { "$ref": "#/components/responses/Err" } }
+      }
+    },
+    "/api/orders": { "get": { "tags": ["Orders"], "security": [{ "cookieAuth": [] }], "summary": "My orders", "responses": { "200": { "description": "OK" }, "401": { "$ref": "#/components/responses/Err" } } } },
+    "/api/orders/{id}": { "get": { "tags": ["Orders"], "security": [{ "cookieAuth": [] }], "summary": "Order detail (own orders only; admins see all). Accepts id or order number.", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "OK" }, "404": { "$ref": "#/components/responses/Err" } } } },
+    "/api/orders/{id}/cancel": { "post": { "tags": ["Orders"], "security": [{ "cookieAuth": [] }], "summary": "Cancel my PENDING order (restocks, frees coupon)", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "OK" }, "422": { "$ref": "#/components/responses/Err" } } } },
+    "/api/orders/{id}/pay": { "post": { "tags": ["Payments (mock)"], "security": [{ "cookieAuth": [] }], "summary": "MOCK payment. No card is collected. Idempotent per Idempotency-Key.", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }, { "name": "Idempotency-Key", "in": "header", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "{ order, duplicate }" } } } },
+    "/api/webhooks/payment": { "post": { "tags": ["Payments (mock)"], "summary": "Provider webhook. HMAC-SHA256 of the raw body in `x-signature`. Duplicate eventId deliveries are no-ops.", "requestBody": { "content": { "application/json": { "schema": { "type": "object", "required": ["eventId", "orderId", "type"], "properties": { "eventId": { "type": "string" }, "orderId": { "type": "string" }, "type": { "type": "string", "enum": ["payment.succeeded"] } } } } } }, "responses": { "200": { "description": "{ duplicate: boolean }" }, "401": { "$ref": "#/components/responses/Err" } } } },
+    "/api/admin/stats": { "get": { "tags": ["Admin"], "security": [{ "cookieAuth": [] }], "summary": "Dashboard metrics", "responses": { "200": { "description": "OK" }, "403": { "$ref": "#/components/responses/Err" } } } },
+    "/api/admin/products": { "get": { "tags": ["Admin"], "security": [{ "cookieAuth": [] }], "summary": "List all products incl. inactive", "responses": { "200": { "description": "OK" } } }, "post": { "tags": ["Admin"], "security": [{ "cookieAuth": [] }], "summary": "Create product", "responses": { "201": { "description": "Created" }, "409": { "$ref": "#/components/responses/Err" } } } },
+    "/api/admin/products/{id}": { "get": { "tags": ["Admin"], "security": [{ "cookieAuth": [] }], "summary": "Get product", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "OK" } } }, "patch": { "tags": ["Admin"], "security": [{ "cookieAuth": [] }], "summary": "Edit product (partial)", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "OK" } } }, "delete": { "tags": ["Admin"], "security": [{ "cookieAuth": [] }], "summary": "Deactivate product (soft delete)", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "OK" } } } },
+    "/api/admin/products/{id}/stock": { "patch": { "tags": ["Admin"], "security": [{ "cookieAuth": [] }], "summary": "Set stock `{set}` or adjust atomically `{delta}` (never below zero)", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "OK" }, "422": { "$ref": "#/components/responses/Err" } } } },
+    "/api/admin/orders": { "get": { "tags": ["Admin"], "security": [{ "cookieAuth": [] }], "summary": "List orders (filter by status, search by number/name/email)", "responses": { "200": { "description": "OK" } } } },
+    "/api/admin/orders/{id}/status": { "patch": { "tags": ["Admin"], "security": [{ "cookieAuth": [] }], "summary": "Change order status. Allowed: PENDING→CONFIRMED|CANCELLED, CONFIRMED→SHIPPED|CANCELLED, SHIPPED→DELIVERED. Otherwise 422 INVALID_TRANSITION.", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "requestBody": { "content": { "application/json": { "schema": { "type": "object", "properties": { "status": { "$ref": "#/components/schemas/OrderStatus" } } } } } }, "responses": { "200": { "description": "OK" }, "422": { "$ref": "#/components/responses/Err" } } } },
+    "/api/admin/customers": { "get": { "tags": ["Admin"], "security": [{ "cookieAuth": [] }], "summary": "List customers with order count and spend", "responses": { "200": { "description": "OK" } } } },
+    "/api/admin/customers/{id}": { "get": { "tags": ["Admin"], "security": [{ "cookieAuth": [] }], "summary": "Customer with order history", "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }], "responses": { "200": { "description": "OK" }, "404": { "$ref": "#/components/responses/Err" } } } }
+  }
+}

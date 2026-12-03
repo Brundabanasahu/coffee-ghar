@@ -1,36 +1,172 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Brewhaus
 
-## Getting Started
+A production-minded mini e-commerce platform for a fictional specialty-coffee brand: customer storefront, admin dashboard, REST API, PostgreSQL persistence, auth with roles, and transactional checkout that is safe under concurrency.
 
-First, run the development server:
+> Built as a full-stack engineering take-home. **Payments are a clearly labelled mock**: no real card details are ever collected.
+
+| | |
+|---|---|
+| **Live app** | _see the link in the repository description / submission email_ |
+| **API docs** | `/api-docs` (Swagger UI) · raw spec: [`public/openapi.json`](public/openapi.json) |
+| **System design note** | [`docs/SYSTEM_DESIGN.md`](docs/SYSTEM_DESIGN.md) |
+
+## Demo credentials
+
+| Role | Email | Password |
+|---|---|---|
+| Customer | `customer@brewhaus.test` | `Demo#12345` |
+| Admin | `admin@brewhaus.test` | `Admin#12345` |
+
+These are fictional demo accounts created by the seed script. Coupons to try: `WELCOME10` (10% off), `BREW5` ($5 off over $30), `SUMMER25` (25% off over $80), `EXPIRED20` (expired, to see the error).
+
+Two products exist to exercise stock edge cases: **Reserve Geisha Lot** (exactly 1 left) and **Retired Glaze Mug** (sold out).
+
+## What's inside
+
+**Storefront** – home with categories, featured products and promo · product listing with search, category filter, in-stock filter, sorting and pagination (state lives in the URL) · product detail with stock status · cart with quantity editing, coupon, free-shipping nudge, server-priced totals · checkout (contact, address, mock payment) · order confirmation, history and detail with progress timeline, pay and cancel.
+
+**Admin** (`/admin`, admins only) – overview metrics (revenue, orders, customers, products, orders by status, low stock, recent orders) · product create, edit, activate/deactivate · inventory (set stock or ±adjust, low-stock filter) · orders (search, filter, status transitions) · customers (list, spend, order history).
+
+**Backend** – REST API with Zod validation, one error envelope, argon2 + JWT cookie sessions, role-based authorization, coupon rules, an order state machine, idempotent checkout and payment callbacks, and an atomic stock reservation. See the [design note](docs/SYSTEM_DESIGN.md) for the reasoning.
+
+**Quality** – responsive down to 390 px, light and dark themes, loading skeletons, empty states, error states with retry, keyboard-accessible controls, 16 px base text, skip link, `prefers-reduced-motion` respected.
+
+## Tech stack and why
+
+| Area | Choice | Why |
+|---|---|---|
+| Framework | **Next.js 16 (App Router) + React 19 + TypeScript** | One deployable for UI and API; server components for fast first paint |
+| Database | **PostgreSQL** (Neon in production) | Real transactions, row locks, `CHECK` and unique constraints |
+| ORM | **Prisma 6** | Typed queries, migrations in the repo |
+| Validation | **Zod** | One schema = parsing, types and field-level error messages |
+| Auth | **argon2 + jose (JWT in httpOnly cookie)** | No third-party dependency; role re-read from DB each request |
+| UI | **Tailwind CSS 4**, lucide icons, design tokens in `globals.css` | Small and consistent; light and dark tokens |
+| Client state | **TanStack Query** (server data) + **Zustand** (cart) | Caching, retries and loading states vs. persisted local cart |
+| Tests | **Vitest** against a real Postgres | The concurrency guarantees are only meaningful on a real database |
+| Delivery | **Docker + Compose**, Vercel | One-command local run; managed deploy |
+
+## Quick start
+
+### Option A: Docker (recommended, real Postgres)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <this repo> && cd brewhaus-store
+docker compose up --build
+# open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The container applies migrations, seeds the demo data, then starts the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Option B: Node + your own Postgres
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Prerequisites: **Node 20+** (22 recommended), **PostgreSQL 14+**.
 
-## Learn More
+```bash
+npm install
+cp .env.example .env          # then edit DATABASE_URL, DIRECT_URL, AUTH_SECRET
+npm run db:migrate            # applies prisma/migrations
+npm run db:seed               # idempotent demo data
+npm run dev                   # http://localhost:3000
+```
 
-To learn more about Next.js, take a look at the following resources:
+Generate a secret with `openssl rand -hex 32` (or `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Option C: no Postgres or Docker installed
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`npm run db:dev` starts [PGlite](https://pglite.dev) (Postgres compiled to WASM) on `127.0.0.1:54329`. Use the URL shown in `.env.example`, then run migrate and seed as above. PGlite handles one connection at a time, so use Option A or B when you want to observe real lock contention.
 
-## Deploy on Vercel
+## Environment variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Name | Required | Description |
+|---|---|---|
+| `DATABASE_URL` | yes | Postgres connection string. In serverless, use the **pooled** URL |
+| `DIRECT_URL` | yes | Direct (non-pooled) URL used by `prisma migrate` |
+| `AUTH_SECRET` | yes | ≥ 16 chars; signs session JWTs and the mock payment webhook |
+| `PAYMENT_WEBHOOK_SECRET` | no | Overrides `AUTH_SECRET` for webhook signing |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Never commit real values: `.env` is git-ignored; `.env.example` lists the names only.
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run dev` | Dev server |
+| `npm run build` / `npm start` | Production build / serve |
+| `npm run db:migrate` | `prisma migrate deploy` |
+| `npm run db:seed` | Seed categories, products, coupons and demo users |
+| `npm test` | Vitest suite (uses `DATABASE_URL`; it creates uniquely-tagged rows and deletes them afterwards) |
+| `npm run lint` | ESLint |
+
+## Tests
+
+`src/server/__tests__/checkout.test.ts` covers the rules that matter most:
+
+- **Last unit:** two simultaneous buyers, 1 unit → exactly one order, the other gets `409 OUT_OF_STOCK`, stock ends at 0
+- **Burst:** 10 buyers, 3 units → exactly 3 succeed, never oversold
+- Atomicity: a failing second line rolls back the first line's stock deduction
+- **Idempotency:** same key twice (sequential and parallel) → one order, one stock deduction
+- Server-side pricing and price snapshot on order lines
+- Coupon validation (expired, minimum spend, global cap, per-user limit), including a capped coupon under simultaneous buyers
+- Order lifecycle transitions; cancel restocks and releases the coupon
+- Payment webhook idempotency; no payment on cancelled orders
+
+## Project structure
+
+```
+prisma/
+  schema.prisma        data model + indexes
+  migrations/          SQL migrations (includes CHECK constraints)
+  seed.ts              demo data
+src/
+  app/
+    api/               thin route handlers (auth, products, cart, checkout, orders, admin, webhooks)
+    admin/             dashboard pages (server-side admin guard in layout.tsx)
+    products/ cart/ checkout/ orders/ login/ register/ api-docs/
+    art/[kind]/        generated SVG product illustrations (no external images)
+  components/          ui primitives, header/footer, product card, order views
+  lib/                 db client, money helpers, API client, cart store, quote hook
+  server/              domain logic: auth, pricing & coupons, orders (checkout, transitions, payments), catalog, schemas, errors
+public/openapi.json    API specification
+docs/SYSTEM_DESIGN.md  architecture, data model, API, security, concurrency, scaling
+```
+
+## How the last-unit race is prevented (short version)
+
+Stock is reserved with one atomic statement inside the checkout transaction:
+
+```sql
+UPDATE "Product" SET stock = stock - $qty WHERE id = $id AND stock >= $qty;
+```
+
+Postgres locks the row, so the second buyer waits, re-checks `stock >= qty`, matches zero rows, and the whole transaction rolls back with `409 OUT_OF_STOCK`. A `CHECK (stock >= 0)` constraint is the backstop, `Idempotency-Key` + a unique index make retries safe, and payment callbacks are deduplicated on a unique `eventId`. Details in [docs/SYSTEM_DESIGN.md](docs/SYSTEM_DESIGN.md#5-inventory-consistency-the-last-unit).
+
+## Assumptions and decisions
+
+- Single currency (USD), integer cents everywhere; flat $5.99 shipping, free at or above $60 after discounts. No tax.
+- No product variants: each product has one SKU and one stock number (the brief makes variants optional).
+- Guests may browse and build a cart; **sign-in is required at checkout** so orders have an owner.
+- Stock is decremented when the order is **created** (not at payment); cancelling a pending or confirmed order returns it.
+- A customer may cancel only a `PENDING` order; admins drive the rest of the lifecycle: `PENDING → CONFIRMED → SHIPPED → DELIVERED`, cancellation allowed from `PENDING` and `CONFIRMED`.
+- The mock payment marks an order paid and moves `PENDING → CONFIRMED`. Real providers would call `POST /api/webhooks/payment` (HMAC signed); that endpoint is implemented and tested.
+- Product images are generated SVG illustrations served from `/art/<kind>` so the demo has no external dependencies or licensing questions.
+
+## Known limitations and next steps
+
+- No rate limiting or lockout on login, no email verification or password reset (needs an email provider).
+- No CSRF token beyond `SameSite=Lax` cookies.
+- Search is `ILIKE`; a `pg_trgm` index or a search engine is the next step (see the scaling section in the design note).
+- Cart is local to the browser and does not follow a user across devices.
+- No end-to-end browser tests (Playwright) or CI yet; unit and integration tests cover the domain logic.
+- Admin cannot yet manage categories or coupons from the UI (seeded only).
+- The Vitest concurrency tests were developed against PGlite; run them against Docker or Neon Postgres to observe true row-lock contention.
+
+## Deployment (Vercel + Neon)
+
+1. Create a Neon Postgres database (or add the Neon integration from the Vercel Marketplace).
+2. In Vercel set `DATABASE_URL` (pooled, with `?sslmode=require`), `DIRECT_URL` (direct) and `AUTH_SECRET`.
+3. Run migrations and the seed once against that database: `npm run db:migrate && npm run db:seed`.
+4. `vercel --prod`. The build runs `prisma generate && next build`.
+
+## License
+
+MIT, for evaluation and educational use. All products, brand and people are fictional.

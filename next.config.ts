@@ -1,9 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // argon2 is a native module: keep it out of the bundle.
+  serverExternalPackages: ["argon2"],
   turbopack: {
     rules: {
       "*.css": {

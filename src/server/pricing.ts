@@ -49,7 +49,7 @@ export function couponProblem(c: Coupon | null, subtotal: number, userUses: numb
   if (c.expiresAt && c.expiresAt < new Date()) return "That coupon has expired";
   if (c.maxUses !== null && c.usedCount >= c.maxUses) return "That coupon has been fully redeemed";
   if (subtotal < c.minSubtotalCents) {
-    return `Spend at least $${(c.minSubtotalCents / 100).toFixed(2)} to use this coupon`;
+    return `Spend at least ₹${(c.minSubtotalCents / 100).toLocaleString("en-IN")} to use this coupon`;
   }
   if (userUses >= c.perUserLimit) return "You have already used this coupon";
   return null;

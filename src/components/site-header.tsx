@@ -39,8 +39,8 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 font-display text-2xl font-semibold" aria-label="Brewhaus home">
-          <Coffee className="h-6 w-6 text-accent" aria-hidden /> Brewhaus
+        <Link href="/" className="flex items-center gap-2 font-display text-2xl font-semibold" aria-label="Coffee Ghar home">
+          <Coffee className="h-6 w-6 text-accent" aria-hidden /> Coffee Ghar
         </Link>
 
         <form action="/products" role="search" className="ml-auto hidden max-w-sm flex-1 md:block">

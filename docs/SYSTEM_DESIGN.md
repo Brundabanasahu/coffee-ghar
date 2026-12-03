@@ -1,4 +1,4 @@
-# Brewhaus: system design note
+# Coffee Ghar: system design note
 
 ## 1. Architecture
 
@@ -28,7 +28,7 @@ Next.js route handlers  ──►  src/server/* (domain logic)  ──►  Prism
 | `OrderItem` | **snapshot** of name and unit price at purchase | `CHECK (quantity > 0)` |
 | `PaymentEvent` | webhook ledger | **`eventId` unique** |
 
-Money is stored as integer cents. Order lines snapshot name and price so later catalogue edits never rewrite history. Products are soft-deleted (`active=false`) because past orders reference them.
+Money is stored as integer paise (INR; 100 paise = ₹1). Order lines snapshot name and price so later catalogue edits never rewrite history. Products are soft-deleted (`active=false`) because past orders reference them.
 
 ## 3. API design
 

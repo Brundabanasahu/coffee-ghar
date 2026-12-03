@@ -1,6 +1,6 @@
-# Brewhaus
+# Coffee Ghar
 
-A production-minded mini e-commerce platform for a fictional specialty-coffee brand: customer storefront, admin dashboard, REST API, PostgreSQL persistence, auth with roles, and transactional checkout that is safe under concurrency.
+**Coffee Ghar** is a production-minded mini e-commerce platform for a fictional Indian specialty-coffee brand (single-estate beans from Chikmagalur, Coorg and Araku, South Indian filter-coffee kits, brewers and grinders, priced in ₹): customer storefront, admin dashboard, REST API, PostgreSQL persistence, auth with roles, and transactional checkout that is safe under concurrency.
 
 > Built as a full-stack engineering take-home. **Payments are a clearly labelled mock**: no real card details are ever collected.
 
@@ -15,10 +15,10 @@ A production-minded mini e-commerce platform for a fictional specialty-coffee br
 
 | Role | Email | Password |
 |---|---|---|
-| Customer | `customer@brewhaus.test` | `Demo#12345` |
-| Admin | `admin@brewhaus.test` | `Admin#12345` |
+| Customer | `customer@coffeeghar.test` | `Demo#12345` |
+| Admin | `admin@coffeeghar.test` | `Admin#12345` |
 
-These are fictional demo accounts created by the seed script. Coupons to try: `WELCOME10` (10% off), `BREW5` ($5 off over $30), `SUMMER25` (25% off over $80), `EXPIRED20` (expired, to see the error).
+These are fictional demo accounts created by the seed script. Coupons to try: `WELCOME10` (10% off), `GHAR100` (₹100 off over ₹1,000), `FESTIVE25` (25% off over ₹4,000), `EXPIRED20` (expired, to see the error).
 
 Two products exist to exercise stock edge cases: **Reserve Geisha Lot** (exactly 1 left) and **Retired Glaze Mug** (sold out).
 
@@ -143,7 +143,7 @@ Postgres locks the row, so the second buyer waits, re-checks `stock >= qty`, mat
 
 ## Assumptions and decisions
 
-- Single currency (USD), integer cents everywhere; flat $5.99 shipping, free at or above $60 after discounts. No tax.
+- Single currency (**INR, ₹**). Money is stored as integer paise (the fields are still named `*Cents`); display uses the `en-IN` locale (lakh grouping). Flat ₹49 shipping, free at ₹999 and above after discounts. Prices are shown GST-inclusive; no separate tax lines.
 - No product variants: each product has one SKU and one stock number (the brief makes variants optional).
 - Guests may browse and build a cart; **sign-in is required at checkout** so orders have an owner.
 - Stock is decremented when the order is **created** (not at payment); cancelling a pending or confirmed order returns it.

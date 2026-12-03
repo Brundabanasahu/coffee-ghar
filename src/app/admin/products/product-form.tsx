@@ -55,7 +55,7 @@ export function ProductForm({ product }: { product?: ProductRecord }) {
             <Select required {...bind("categoryId")}><option value="">Choose…</option>{cats.data?.categories.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</Select>
           </Field>
           <Field label="Image path or URL" error={fe("imageUrl")} hint="Seeded art lives at /art/&lt;kind&gt;?hue=0-360"><Input required {...bind("imageUrl")} /></Field>
-          <Field label="Price (USD)" error={fe("priceCents")}><Input required inputMode="decimal" {...bind("price")} /></Field>
+          <Field label="Price (₹ INR)" error={fe("priceCents")}><Input required inputMode="decimal" {...bind("price")} /></Field>
           <Field label="Compare-at price (optional)"><Input inputMode="decimal" {...bind("compareAt")} /></Field>
           <Field label="Stock" error={fe("stock")}><Input required inputMode="numeric" {...bind("stock")} /></Field>
         </div>

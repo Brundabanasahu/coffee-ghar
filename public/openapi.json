@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Brewhaus API",
+    "title": "Coffee Ghar API",
     "version": "1.0.0",
-    "description": "REST API for the Brewhaus demo store. Auth is a signed httpOnly `session` cookie (POST /api/auth/login). All errors share one envelope: `{ \"error\": { \"code\", \"message\", \"details?\" } }`. Money is in integer cents. Payments are a MOCK."
+    "description": "REST API for the Coffee Ghar demo store. Auth is a signed httpOnly `session` cookie (POST /api/auth/login). All errors share one envelope: `{ \"error\": { \"code\", \"message\", \"details?\" } }`. Money is in integer paise (INR). Payments are a MOCK."
   },
   "servers": [{ "url": "/" }],
   "components": {

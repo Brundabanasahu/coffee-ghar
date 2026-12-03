@@ -1,14 +1,14 @@
 // Real product photography from Unsplash (free to use under the Unsplash License).
 // https://unsplash.com/license  -  Photos are hot-linked, nothing is stored in this repo.
 export const PHOTOS: Record<string, string> = {
-  "ethiopia-guji-250": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&h=900&fit=crop&q=75&auto=format",
-  "colombia-huila-250": "https://images.unsplash.com/photo-1513530176992-0cf39c4cbed4?w=900&h=900&fit=crop&q=75&auto=format",
-  "kenya-aa-250": "https://images.unsplash.com/photo-1675306408031-a9aad9f23308?w=900&h=900&fit=crop&q=75&auto=format",
-  "brazil-santos-1kg": "https://images.unsplash.com/photo-1562051036-e0eea191d42f?w=900&h=900&fit=crop&q=75&auto=format",
-  "sumatra-mandheling-250": "https://images.unsplash.com/photo-1783926014847-748a8074eb38?w=900&h=900&fit=crop&q=75&auto=format",
-  "guatemala-antigua-250": "https://images.unsplash.com/photo-1776176623814-a570759b5190?w=900&h=900&fit=crop&q=75&auto=format",
+  "chikmagalur-estate-250": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&h=900&fit=crop&q=75&auto=format",
+  "coorg-peaberry-250": "https://images.unsplash.com/photo-1513530176992-0cf39c4cbed4?w=900&h=900&fit=crop&q=75&auto=format",
+  "araku-valley-250": "https://images.unsplash.com/photo-1675306408031-a9aad9f23308?w=900&h=900&fit=crop&q=75&auto=format",
+  "monsooned-malabar-1kg": "https://images.unsplash.com/photo-1562051036-e0eea191d42f?w=900&h=900&fit=crop&q=75&auto=format",
+  "baba-budangiri-250": "https://images.unsplash.com/photo-1783926014847-748a8074eb38?w=900&h=900&fit=crop&q=75&auto=format",
+  "nilgiri-estate-250": "https://images.unsplash.com/photo-1776176623814-a570759b5190?w=900&h=900&fit=crop&q=75&auto=format",
   "house-espresso-500": "https://images.unsplash.com/photo-1553292218-4892c2e7e1ae?w=900&h=900&fit=crop&q=75&auto=format",
-  "decaf-colombia-250": "https://images.unsplash.com/photo-1773894480003-955c58ddf4af?w=900&h=900&fit=crop&q=75&auto=format",
+  "decaf-coorg-250": "https://images.unsplash.com/photo-1773894480003-955c58ddf4af?w=900&h=900&fit=crop&q=75&auto=format",
   "cold-brew-blend-500": "https://images.unsplash.com/photo-1606486544554-164d98da4889?w=900&h=900&fit=crop&q=75&auto=format",
   "limited-reserve-geisha": "https://images.unsplash.com/photo-1610632380989-680fe40816c6?w=900&h=900&fit=crop&q=75&auto=format",
   "ceramic-dripper-02": "https://images.unsplash.com/photo-1759259639356-7c6e74eed1ec?w=900&h=900&fit=crop&q=75&auto=format",
@@ -39,6 +39,9 @@ export const PHOTOS: Record<string, string> = {
   "coffee-canister": "https://images.unsplash.com/photo-1605711599412-775918dbe770?w=900&h=900&fit=crop&q=75&auto=format",
   "gift-set-starter": "https://images.unsplash.com/photo-1640766018017-2edafcfcb3ca?w=900&h=900&fit=crop&q=75&auto=format",
   "discontinued-mug": "https://images.unsplash.com/photo-1518358246973-95637f1df901?w=900&h=900&fit=crop&q=75&auto=format",
+  "south-indian-filter-coffee-500": "https://images.unsplash.com/photo-1668236482744-b48b28650f12?w=900&h=900&fit=crop&q=75&auto=format",
+  "brass-filter-coffee-maker": "https://images.unsplash.com/photo-1758387941825-a6ecaec9c14d?w=900&h=900&fit=crop&q=75&auto=format",
+  "steel-davara-tumbler-set": "https://images.unsplash.com/photo-1757918391899-1341f7b285fb?w=900&h=900&fit=crop&q=75&auto=format",
 };
 
 export const HERO_PHOTO = "https://images.unsplash.com/photo-1495862433577-132cf20d7902?w=900&h=900&fit=crop&q=75&auto=format";

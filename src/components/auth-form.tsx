@@ -43,7 +43,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
         </form>
       </Card>
       <p className="mt-5 text-center text-ink2">
-        {login ? "New to Brewhaus? " : "Already have an account? "}
+        {login ? "New to Coffee Ghar? " : "Already have an account? "}
         <Link className="font-semibold text-accent" href={`${login ? "/register" : "/login"}${next !== "/" ? `?next=${encodeURIComponent(next)}` : ""}`}>
           {login ? "Create an account" : "Sign in"}
         </Link>
@@ -51,8 +51,8 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
       {login && (
         <div className="mt-6 rounded-2xl border border-line bg-surface2 p-4 text-sm text-ink2">
           <p className="font-semibold text-ink">Demo accounts</p>
-          <p className="mt-1">Customer: customer@brewhaus.test / Demo#12345</p>
-          <p>Admin: admin@brewhaus.test / Admin#12345</p>
+          <p className="mt-1">Customer: customer@coffeeghar.test / Demo#12345</p>
+          <p>Admin: admin@coffeeghar.test / Admin#12345</p>
         </div>
       )}
     </div>

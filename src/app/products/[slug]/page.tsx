@@ -52,8 +52,8 @@ export default async function ProductPage({ params }: Props) {
           <p className="mt-6 text-lg leading-relaxed text-ink2">{p.description}</p>
           <AddToCart productId={p.id} stock={p.stock} name={p.name} />
           <ul className="mt-8 space-y-2 border-t border-line pt-6 text-ink2">
-            <li>Free shipping on orders over $60</li>
-            <li>30-day happiness promise</li>
+            <li>Free shipping across India on orders over ₹999</li>
+            <li>7-day easy returns</li>
           </ul>
         </div>
       </div>

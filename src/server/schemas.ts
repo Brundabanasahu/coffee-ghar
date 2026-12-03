@@ -31,7 +31,7 @@ export const addressSchema = z.object({
   city: z.string().trim().min(2).max(80),
   state: z.string().trim().min(2).max(80),
   postalCode: z.string().trim().min(3).max(12),
-  country: z.string().trim().min(2).max(60).default("United States"),
+  country: z.string().trim().min(2).max(60).default("India"),
 });
 
 export const checkoutSchema = z.object({

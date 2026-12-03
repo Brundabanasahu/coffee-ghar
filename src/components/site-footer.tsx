@@ -5,8 +5,8 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-line bg-surface2">
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:grid-cols-3 sm:px-6">
         <div>
-          <p className="font-display text-2xl font-semibold">Brewhaus</p>
-          <p className="mt-2 max-w-xs text-ink2">Small-batch coffee and the gear to brew it well. A fictional store built as a full-stack engineering demo.</p>
+          <p className="font-display text-2xl font-semibold">Coffee Ghar</p>
+          <p className="mt-2 max-w-xs text-ink2">Indian specialty coffee and the gear to brew it well, from Coorg to Kaapi. A fictional store built as a full-stack engineering demo. Prices in INR, inclusive of GST.</p>
         </div>
         <div>
           <p className="font-semibold">Shop</p>

@@ -4,7 +4,7 @@ import { EmptyState, LinkButton } from "@/components/ui";
 import { currentUser } from "@/server/auth";
 import { AdminNav } from "./nav";
 
-export const metadata: Metadata = { title: { default: "Admin", template: "%s | Brewhaus Admin" } };
+export const metadata: Metadata = { title: { default: "Admin", template: "%s | Coffee Ghar Admin" } };
 export const dynamic = "force-dynamic";
 
 /** Server-side gate: non-admins never receive admin pages (the APIs enforce it again). */

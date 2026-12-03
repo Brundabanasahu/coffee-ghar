@@ -9,8 +9,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
 
 export const metadata: Metadata = {
-  title: { default: "Brewhaus: coffee and brewing gear", template: "%s | Brewhaus" },
-  description: "Small-batch coffee beans, brewers, grinders and kettles. A full-stack e-commerce demo.",
+  title: { default: "Coffee Ghar: Indian specialty coffee and brewing gear", template: "%s | Coffee Ghar" },
+  description: "Single-estate Indian coffee, filter-coffee kits, brewers and grinders, delivered across India. A full-stack e-commerce demo.",
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, colorScheme: "light dark" };
 
@@ -22,6 +22,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <Providers>
+          <div className="bg-ink px-4 py-2 text-center text-sm text-bg">
+            Free shipping across India on orders over ₹999 · Prices include GST · Demo store: payments are a mock
+          </div>
           <SiteHeader />
           <main id="main" className="mx-auto min-h-[60dvh] max-w-7xl px-4 sm:px-6">
             {children}

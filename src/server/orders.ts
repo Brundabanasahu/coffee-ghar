@@ -32,7 +32,7 @@ export const TRANSITIONS: Record<OrderStatus, OrderStatus[]> = {
 };
 
 const orderNumber = () =>
-  `BH-${Date.now().toString(36).toUpperCase()}${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
+  `CG-${Date.now().toString(36).toUpperCase()}${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
 
 const include = { items: true } satisfies Prisma.OrderInclude;
 

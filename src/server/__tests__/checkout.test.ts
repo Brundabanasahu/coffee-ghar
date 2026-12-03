@@ -108,14 +108,14 @@ describe("idempotency", () => {
 
 describe("server-side pricing", () => {
   it("charges the database price and snapshots it on the order", async () => {
-    const p = await makeProduct("price", 5, 2500);
+    const p = await makeProduct("price", 5, 25000);
     const u = await makeUser("price");
     const { order } = await checkout(input(u, p.id, 2));
-    expect(order.subtotalCents).toBe(5000);
-    expect(order.shippingCents).toBe(599);
-    expect(order.totalCents).toBe(5599);
+    expect(order.subtotalCents).toBe(50000);
+    expect(order.shippingCents).toBe(4900);
+    expect(order.totalCents).toBe(54900);
     await db.product.update({ where: { id: p.id }, data: { priceCents: 9999 } });
-    expect((await db.orderItem.findFirstOrThrow({ where: { orderId: order.id } })).unitPriceCents).toBe(2500);
+    expect((await db.orderItem.findFirstOrThrow({ where: { orderId: order.id } })).unitPriceCents).toBe(25000);
   });
 });
 
@@ -132,8 +132,8 @@ describe("coupons", () => {
   it("never discounts below zero and gives free shipping over the threshold", () => {
     expect(discountFor({ ...base, type: "FIXED", value: 500 }, 300)).toBe(300);
     expect(discountFor(base, 1999)).toBe(199);
-    expect(shippingFor(5999)).toBe(599);
-    expect(shippingFor(6000)).toBe(0);
+    expect(shippingFor(99899)).toBe(4900);
+    expect(shippingFor(99900)).toBe(0);
   });
   it("allows a coupon only up to its global cap, even with simultaneous buyers", async () => {
     const code = `${tag}CAP`.toUpperCase();

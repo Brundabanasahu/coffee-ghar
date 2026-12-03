@@ -12,7 +12,7 @@ import { useQuote } from "@/lib/use-quote";
 
 type Me = { user: { name: string; email: string } | null };
 type Order = { id: string; number: string };
-const empty = { customerName: "", customerEmail: "", line1: "", line2: "", city: "", state: "", postalCode: "", country: "United States" };
+const empty = { customerName: "", customerEmail: "", line1: "", line2: "", city: "", state: "", postalCode: "", country: "India" };
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -118,7 +118,7 @@ export default function CheckoutPage() {
             <div className="grid gap-4 sm:grid-cols-3">
               <Field label="City" error={fieldErrors.city}><Input autoComplete="address-level2" required value={f.city} onChange={set("city")} /></Field>
               <Field label="State" error={fieldErrors.state}><Input autoComplete="address-level1" required value={f.state} onChange={set("state")} /></Field>
-              <Field label="ZIP / postal code" error={fieldErrors.postalCode}><Input autoComplete="postal-code" required value={f.postalCode} onChange={set("postalCode")} /></Field>
+              <Field label="PIN code" error={fieldErrors.postalCode}><Input autoComplete="postal-code" inputMode="numeric" required value={f.postalCode} onChange={set("postalCode")} /></Field>
             </div>
             <Field label="Country"><Input autoComplete="country-name" required value={f.country} onChange={set("country")} /></Field>
           </Card>

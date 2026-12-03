@@ -6,9 +6,9 @@
 
 | | |
 |---|---|
-| **Live app** | https://brewhaus-store-beige.vercel.app |
-| **Admin dashboard** | https://brewhaus-store-beige.vercel.app/admin (use the admin demo login below) |
-| **API docs** | https://brewhaus-store-beige.vercel.app/api-docs (Swagger UI) · raw spec: [`public/openapi.json`](public/openapi.json) |
+| **Live app** | https://coffee-ghar.vercel.app |
+| **Admin dashboard** | https://coffee-ghar.vercel.app/admin (use the admin demo login below) |
+| **API docs** | https://coffee-ghar.vercel.app/api-docs (Swagger UI) · raw spec: [`public/openapi.json`](public/openapi.json) |
 | **System design note** | [`docs/SYSTEM_DESIGN.md`](docs/SYSTEM_DESIGN.md) |
 
 ## Demo credentials
@@ -51,7 +51,7 @@ Two products exist to exercise stock edge cases: **Reserve Geisha Lot** (exactly
 ### Option A: Docker (recommended, real Postgres)
 
 ```bash
-git clone <this repo> && cd brewhaus-store
+git clone <this repo> && cd coffee-ghar
 docker compose up --build
 # open http://localhost:3000
 ```

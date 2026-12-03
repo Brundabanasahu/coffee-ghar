@@ -36,7 +36,7 @@ export const useCart = create<CartState>()(
       setCoupon: (coupon) => set({ coupon }),
       clear: () => set({ items: [], coupon: null }),
     }),
-    { name: "brewhaus-cart", version: 1 },
+    { name: "coffee-ghar-cart", version: 1 },
   ),
 );
 

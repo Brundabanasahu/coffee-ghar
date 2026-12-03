@@ -5,11 +5,11 @@ services:
     environment:
       POSTGRES_USER: brew
       POSTGRES_PASSWORD: brew
-      POSTGRES_DB: brewhaus
+      POSTGRES_DB: coffeeghar
     ports: ["5432:5432"]
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U brew -d brewhaus"]
+      test: ["CMD-SHELL", "pg_isready -U brew -d coffeeghar"]
       interval: 3s
       timeout: 3s
       retries: 20
@@ -19,8 +19,8 @@ services:
     depends_on:
       db: { condition: service_healthy }
     environment:
-      DATABASE_URL: postgresql://brew:brew@db:5432/brewhaus
-      DIRECT_URL: postgresql://brew:brew@db:5432/brewhaus
+      DATABASE_URL: postgresql://brew:brew@db:5432/coffeeghar
+      DIRECT_URL: postgresql://brew:brew@db:5432/coffeeghar
       # Demo-only secret. Generate your own for any real deployment: openssl rand -hex 32
       AUTH_SECRET: docker-compose-demo-secret-change-me-0123456789
     ports: ["3000:3000"]

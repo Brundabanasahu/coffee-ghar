@@ -1,4 +1,4 @@
-# Brewhaus: production image. Build:  docker build -t brewhaus .
+# Coffee Ghar: production image. Build:  docker build -t coffee-ghar .
 FROM node:22-slim AS base
 RUN apt-get update -y && apt-get install -y --no-install-recommends openssl ca-certificates && rm -rf /var/lib/apt/lists/*
 WORKDIR /app

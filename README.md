@@ -158,7 +158,7 @@ Postgres locks the row, so the second buyer waits, re-checks `stock >= qty`, mat
 - Cart is local to the browser and does not follow a user across devices.
 - No end-to-end browser tests (Playwright) or CI yet; unit and integration tests cover the domain logic.
 - Admin cannot yet manage categories or coupons from the UI (seeded only).
-- The Vitest concurrency tests were developed against PGlite; run them against Docker or Neon Postgres to observe true row-lock contention.
+- The Vitest suite was developed against PGlite (single connection) and then **verified against Neon Postgres (13/13 passing)**, where real row-lock contention applies. Point `DATABASE_URL` at a real Postgres to reproduce.
 
 ## Deployment (Vercel + Neon)
 

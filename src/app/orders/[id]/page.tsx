@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { CheckCircle2 } from "lucide-react";
 import { useParams, useSearchParams } from "next/navigation";
 import { Suspense } from "react";
+import { CheckoutSteps } from "@/components/checkout-steps";
 import { OrderLines, type OrderData, StatusBadge, Timeline } from "@/components/order-view";
 import { OrderSummary } from "@/components/order-summary";
 import { Badge, Button, Card, EmptyState, ErrorBox, LinkButton } from "@/components/ui";
@@ -30,6 +31,7 @@ function Inner() {
 
   return (
     <div className="space-y-6">
+      {placed && <CheckoutSteps current={2} />}
       {placed && (
         <div role="status" className="flex items-start gap-3 rounded-2xl border border-ok/40 bg-ok/10 p-5">
           <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-ok" aria-hidden />

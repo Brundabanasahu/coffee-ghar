@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { per100g, sizeOf } from "@/lib/format";
 import { fmt } from "@/lib/money";
 import { Badge } from "./ui";
 import { ProductImage } from "./product-image";
@@ -38,6 +39,12 @@ export function ProductCard({ p }: { p: CardProduct }) {
           <span className="text-lg font-semibold">{fmt(p.priceCents)}</span>
           {p.compareAtCents && <s className="text-sm text-ink2">{fmt(p.compareAtCents)}</s>}
         </p>
+        {sizeOf(p.name) && (
+          <p className="mt-0.5 text-xs text-ink2">
+            {sizeOf(p.name)!.label}
+            {per100g(p.name, p.priceCents) ? ` · ${fmt(per100g(p.name, p.priceCents)!)} per 100 g` : ""}
+          </p>
+        )}
       </div>
     </Link>
   );

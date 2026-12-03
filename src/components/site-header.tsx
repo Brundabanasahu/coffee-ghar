@@ -3,7 +3,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Coffee, Search, ShoppingBag, User } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "@/lib/api";
 import { cartCount, useCart } from "@/lib/cart-store";
 
@@ -35,6 +35,17 @@ export function SiteHeader() {
   });
   const user = me.data?.user;
   const count = mounted ? cartCount(items) : 0;
+  const prev = useRef(0);
+  const [bump, setBump] = useState(false);
+  useEffect(() => {
+    if (count > prev.current) {
+      setBump(true);
+      const t = setTimeout(() => setBump(false), 450);
+      prev.current = count;
+      return () => clearTimeout(t);
+    }
+    prev.current = count;
+  }, [count]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur">
@@ -95,7 +106,7 @@ export function SiteHeader() {
           >
             <ShoppingBag className="h-5 w-5" aria-hidden />
             {count > 0 && (
-              <span className="absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-[11px] font-bold text-accentink">
+              <span className={`absolute right-0.5 top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-accent px-1 text-[11px] font-bold text-accentink ${bump ? "bump" : ""}`}>
                 {count}
               </span>
             )}

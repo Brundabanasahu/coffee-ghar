@@ -10,8 +10,27 @@ type Stats = {
   revenueCents: number; orders: number; customers: number; products: number;
   lowStock: { id: string; name: string; stock: number }[];
   byStatus: Record<string, number>;
+  daily: { date: string; cents: number }[];
   recent: { id: string; number: string; customerName: string; totalCents: number; status: OrderData["status"]; createdAt: string }[];
 };
+
+function Sparkline({ data }: { data: { date: string; cents: number }[] }) {
+  const max = Math.max(...data.map((d) => d.cents), 1);
+  const w = 320, h = 70;
+  const pts = data.map((d, i) => [(i / (data.length - 1)) * w, h - 6 - (d.cents / max) * (h - 14)] as const);
+  const line = pts.map(([x, y], i) => `${i ? "L" : "M"}${x.toFixed(1)} ${y.toFixed(1)}`).join(" ");
+  const total = data.reduce((n, d) => n + d.cents, 0);
+  return (
+    <div>
+      <svg viewBox={`0 0 ${w} ${h}`} className="h-20 w-full" role="img" aria-label={`Paid revenue over the last ${data.length} days, total ${fmt(total)}`} preserveAspectRatio="none">
+        <path d={`${line} L${w} ${h} L0 ${h} Z`} fill="var(--accent)" opacity="0.15" />
+        <path d={line} fill="none" stroke="var(--accent)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        <circle cx={pts[pts.length - 1][0]} cy={pts[pts.length - 1][1]} r="3.5" fill="var(--accent)" />
+      </svg>
+      <p className="mt-1 text-sm text-ink2">Last {data.length} days: <span className="font-semibold text-ink">{fmt(total)}</span></p>
+    </div>
+  );
+}
 
 export default function AdminOverview() {
   const q = useQuery({ queryKey: ["admin-stats"], queryFn: () => api<Stats>("/api/admin/stats") });
@@ -31,6 +50,10 @@ export default function AdminOverview() {
           ),
         )}
       </div>
+      <Card className="p-5">
+        <h2 className="text-xl">Revenue trend</h2>
+        <div className="mt-3">{s ? <Sparkline data={s.daily} /> : <div className="skeleton h-24" />}</div>
+      </Card>
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="p-5">
           <h2 className="text-xl">Orders by status</h2>

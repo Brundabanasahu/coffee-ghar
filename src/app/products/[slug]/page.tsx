@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Leaf, RotateCcw, Truck } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductCard } from "@/components/product-card";
@@ -32,7 +33,7 @@ export default async function ProductPage({ params }: Props) {
     p.stock === 0 ? <Badge tone="bad">Sold out</Badge> : p.stock <= 5 ? <Badge tone="warn">Only {p.stock} left</Badge> : <Badge tone="ok">In stock</Badge>;
 
   return (
-    <div className="py-8 sm:py-10">
+    <div className="py-8 pb-24 sm:py-10 md:pb-10">
       <nav aria-label="Breadcrumb" className="text-sm text-ink2">
         <Link href="/products" className="hover:text-ink">Shop</Link> /{" "}
         <Link href={`/products?category=${p.category.slug}`} className="hover:text-ink">{p.category.name}</Link>
@@ -50,10 +51,18 @@ export default async function ProductPage({ params }: Props) {
           </p>
           <div className="mt-3">{stockBadge}</div>
           <p className="mt-6 text-lg leading-relaxed text-ink2">{p.description}</p>
-          <AddToCart productId={p.id} stock={p.stock} name={p.name} />
-          <ul className="mt-8 space-y-2 border-t border-line pt-6 text-ink2">
-            <li>Free shipping across India on orders over ₹999</li>
-            <li>7-day easy returns</li>
+          <AddToCart productId={p.id} stock={p.stock} name={p.name} priceCents={p.priceCents} />
+          <ul className="mt-8 grid gap-3 border-t border-line pt-6 sm:grid-cols-3">
+            {[
+              { Icon: Leaf, t: "Roasted to order", d: "Fresh in small batches" },
+              { Icon: Truck, t: "Free shipping", d: "Across India over ₹999" },
+              { Icon: RotateCcw, t: "7-day returns", d: "Easy, no questions" },
+            ].map(({ Icon, t, d }) => (
+              <li key={t} className="flex items-start gap-3 rounded-2xl bg-surface2 p-3.5">
+                <Icon className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden />
+                <span className="text-sm"><b className="block">{t}</b><span className="text-ink2">{d}</span></span>
+              </li>
+            ))}
           </ul>
         </div>
       </div>

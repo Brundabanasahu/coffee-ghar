@@ -85,3 +85,26 @@ h1, h2, h3 {
     animation: none;
   }
 }
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.toast-in {
+  animation: toast-in 0.25s ease-out;
+}
+@keyframes bump {
+  40% {
+    transform: scale(1.35);
+  }
+}
+.bump {
+  animation: bump 0.4s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .toast-in,
+  .bump {
+    animation: none;
+  }
+}

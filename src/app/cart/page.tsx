@@ -1,4 +1,5 @@
 "use client";
+import { CheckoutSteps } from "@/components/checkout-steps";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -40,7 +41,8 @@ export default function CartPage() {
 
   return (
     <div className="py-8 sm:py-10">
-      <h1 className="text-4xl">Your cart</h1>
+      <CheckoutSteps current={0} />
+      <h1 className="mt-4 text-4xl">Your cart</h1>
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_380px]">
         <div>
           {err && err.code !== "INVALID_COUPON" && (

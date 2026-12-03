@@ -3,10 +3,12 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { CheckoutSteps } from "@/components/checkout-steps";
 import { OrderSummary } from "@/components/order-summary";
 import { Button, Card, EmptyState, ErrorBox, Field, Input, LinkButton } from "@/components/ui";
 import { api, ClientApiError } from "@/lib/api";
 import { useCart } from "@/lib/cart-store";
+import { deliveryRange, stateFromPin } from "@/lib/format";
 import { fmt } from "@/lib/money";
 import { useQuote } from "@/lib/use-quote";
 
@@ -88,7 +90,9 @@ export default function CheckoutPage() {
   }
 
   const set = (k: keyof typeof empty) => (e: React.ChangeEvent<HTMLInputElement>) => {
-    setF((p) => ({ ...p, [k]: e.target.value }));
+    const value = k === "postalCode" ? e.target.value.replace(/\D/g, "").slice(0, 6) : e.target.value;
+    // A valid PIN fills the state for the shopper, but never overwrites something they typed.
+    setF((p) => ({ ...p, [k]: value, ...(k === "postalCode" && !p.state ? { state: stateFromPin(value) ?? "" } : {}) }));
     setFieldErrors((p) => ({ ...p, [k]: "" }));
   };
   const q = quote.data;
@@ -97,7 +101,8 @@ export default function CheckoutPage() {
 
   return (
     <div className="py-8 sm:py-10">
-      <h1 className="text-4xl">Checkout</h1>
+      <CheckoutSteps current={1} />
+      <h1 className="mt-4 text-4xl">Checkout</h1>
       <form
         className="mt-6 grid gap-8 lg:grid-cols-[1fr_380px]"
         onSubmit={(e) => { e.preventDefault(); setFieldErrors({}); place.mutate(); }}
@@ -118,7 +123,7 @@ export default function CheckoutPage() {
             <div className="grid gap-4 sm:grid-cols-3">
               <Field label="City" error={fieldErrors.city}><Input autoComplete="address-level2" required value={f.city} onChange={set("city")} /></Field>
               <Field label="State" error={fieldErrors.state}><Input autoComplete="address-level1" required value={f.state} onChange={set("state")} /></Field>
-              <Field label="PIN code" error={fieldErrors.postalCode}><Input autoComplete="postal-code" inputMode="numeric" required value={f.postalCode} onChange={set("postalCode")} /></Field>
+              <Field label="PIN code" error={fieldErrors.postalCode} hint={f.postalCode.length === 6 && deliveryRange(f.postalCode) ? `Estimated delivery ${deliveryRange(f.postalCode)}` : "6 digits, we will fill the state"}><Input autoComplete="postal-code" inputMode="numeric" maxLength={6} required value={f.postalCode} onChange={set("postalCode")} /></Field>
             </div>
             <Field label="Country"><Input autoComplete="country-name" required value={f.country} onChange={set("country")} /></Field>
           </Card>
